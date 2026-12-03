@@ -1060,6 +1060,24 @@ corner_radius_bottom_left = 24
 corner_detail = 10
 anti_aliasing_size = 0.75
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9843, 0.9725, 0.949, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8118, 0.7686, 0.698, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+anti_aliasing_size = 0.75
+
 [resource]
 default_font = SubResource("FontVariation_ui")
 default_font_size = 16
@@ -1360,3 +1378,6 @@ ReplaySessionButton/styles/focus = SubResource("StyleBoxFlat_2")
 ReplaySessionButton/styles/hover = SubResource("StyleBoxFlat_82")
 ReplaySessionButton/styles/pressed = SubResource("StyleBoxFlat_83")
 ReplaySessionButton/styles/hover_pressed = SubResource("StyleBoxFlat_83")
+MarathonAssistPopup/base_type = &"PopupMenu"
+MarathonAssistPopup/styles/panel = SubResource("StyleBoxFlat_84")
+MarathonAssistPopup/colors/font_separator_color = Color(0.2275, 0.2, 0.1725, 1)

@@ -12,6 +12,9 @@ const ICONS: Array[Texture2D] = [
 
 func _ready() -> void:
 	var menu := get_popup()
+	# 弹窗保持整倍逻辑缩放，避免按钮的悬停动画让嵌套提示出现黑色底角。
+	menu.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
+	menu.theme_type_variation = &"MarathonAssistPopup"
 	menu.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	menu.add_separator(tr("TXT_MARATHON_ASSIST"), NAMES.size())
 	for level in NAMES.size():

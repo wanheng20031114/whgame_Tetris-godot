@@ -36,10 +36,6 @@ var _activating := false
 
 
 func _ready() -> void:
-	if lbl_player_name:
-		lbl_player_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		lbl_player_name.custom_minimum_size.x = 64
-
 	# 绑定点击输入
 	card_marathon.gui_input.connect(_on_card_input.bind(card_marathon, "marathon"))
 	card_guide.gui_input.connect(_on_card_input.bind(card_guide, "guide"))

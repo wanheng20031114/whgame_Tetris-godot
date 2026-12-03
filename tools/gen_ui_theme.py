@@ -357,6 +357,11 @@ def build(mode):
     b.set("ReplaySessionButton/styles/pressed", session_pressed)
     b.set("ReplaySessionButton/styles/hover_pressed", session_pressed)
 
+    # 原生菜单按内容坐标查找提示项，外部阴影留白会让描述偏到上一行。
+    b.set("MarathonAssistPopup/base_type", '&"PopupMenu"')
+    b.set("MarathonAssistPopup/styles/panel", b.box(col(p["surface"]), 20, (8, 8), col(p["border"]), 1))
+    b.set("MarathonAssistPopup/colors/font_separator_color", text)
+
     header = ('[gd_resource type="Theme" format=3]\n\n'
               '[ext_resource type="FontFile" uid="uid://bdubfn3esh6n1" path="res://assets/fonts/NotoSansSC-wght.ttf" id="1_font"]\n'
               '[ext_resource type="Texture2D" path="res://assets/ui/scroll_v.png" id="2_sbv"]\n'

@@ -37,7 +37,7 @@ const SECTION_AUDIO: String = "Audio"
 const DEFAULT_MASTER_VOLUME_PERCENT: float = 60.0
 const EFFECT_LEVEL_LABELS := ["TXT_FX_FULL", "TXT_FX_LIGHT", "TXT_FX_OFF"]
 const PANEL_WIDTH: float = 1040.0
-const PANEL_MAX_HEIGHT: float = 620.0
+const PANEL_MAX_HEIGHT: float = 672.0
 const PANEL_SCREEN_MARGIN: float = 48.0
 
 # 默认分辨率 ID

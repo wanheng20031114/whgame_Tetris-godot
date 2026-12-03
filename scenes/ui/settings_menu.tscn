@@ -27,7 +27,7 @@ grow_vertical = 2
 
 [node name="SettingsPanel" type="PanelContainer" parent="MenuLayer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1040, 620)
+custom_minimum_size = Vector2(1040, 672)
 theme_type_variation = &"CardPanel"
 
 [node name="Content" type="VBoxContainer" parent="MenuLayer/SettingsPanel"]
@@ -63,7 +63,7 @@ size_flags_vertical = 3
 
 [node name="General" type="VBoxContainer" parent="MenuLayer/SettingsPanel/Content/Body"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 custom_minimum_size = Vector2(320, 0)
 
 
@@ -206,45 +206,42 @@ text = "TXT_FX_SETTINGS"
 
 [node name="EffectsGrid" type="GridContainer" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField"]
 layout_mode = 2
-columns = 3
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 4
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
 
 [node name="DropTrailLabel" type="Label" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"MutedLabel"
-theme_override_font_sizes/font_size = 14
 text = "TXT_FX_DROP_TRAIL"
+
+[node name="DropTrailOption" type="OptionButton" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+accessibility_labeled_by_nodes = [NodePath("../DropTrailLabel")]
 
 [node name="LineClearLabel" type="Label" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"MutedLabel"
-theme_override_font_sizes/font_size = 14
 text = "TXT_FX_LINE_CLEAR"
+
+[node name="LineClearOption" type="OptionButton" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+accessibility_labeled_by_nodes = [NodePath("../LineClearLabel")]
 
 [node name="AttackTrailLabel" type="Label" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"MutedLabel"
-theme_override_font_sizes/font_size = 14
 text = "TXT_FX_ATTACK_TRAIL"
-
-[node name="DropTrailOption" type="OptionButton" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LineClearOption" type="OptionButton" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="AttackTrailOption" type="OptionButton" parent="MenuLayer/SettingsPanel/Content/Body/General/EffectsField/EffectsGrid"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+accessibility_labeled_by_nodes = [NodePath("../AttackTrailLabel")]
 
 [node name="Spacer" type="Control" parent="MenuLayer/SettingsPanel/Content/Body/General"]
 layout_mode = 2
