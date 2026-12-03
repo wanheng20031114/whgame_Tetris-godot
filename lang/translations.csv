@@ -428,7 +428,7 @@ TXT_GUIDE_TECH_SOFT_DROP_TITLE,"减少不必要的软降","Reduce unnecessary so
 TXT_GUIDE_TECH_SOFT_DROP_1,"硬降更快，软降会增加操作时间和按键数。","Hard drop is faster. Soft drop increases time and inputs.","ハードドロップの方が速く、ソフトドロップは操作時間とキー入力数を増やします。"
 TXT_GUIDE_TECH_SOFT_DROP_2,"T-Spin 等技巧确实需要软降，但普通堆叠时应尽量减少长距离软降。","T-Spin and similar techniques sometimes need soft drop, but normal stacking should avoid long soft drops when possible.","T-Spin などではソフトドロップが必要になることがありますが、通常の積み込みでは長距離のソフトドロップをできるだけ減らしましょう。"
 TXT_GUIDE_REPLAY_PLACEHOLDER_TITLE,"04 复盘与成长","04 Replay Review and Growth","04 リプレイと成長"
-TXT_GUIDE_REPLAY_PLACEHOLDER_BODY,1. 从大厅进入复盘系统，选择一场历史对局。使用底部进度条、前后步按钮或右侧时间线定位每一手，观察落点、消行、攻击和堆叠变化。\n\n2. 左侧显示整局指标及当前步的 AI 损失。结合当时的盘面理解分数；「暂无」表示该步没有有效评分，不代表最佳落点。\n\n3. 点击棋盘上的「?」或阿咬面板中的「看看参考走法」查看 AI 候选路线，对照自己的落点与后续空间。候选路线仅供参考：先找一个能解释清楚的改进点，再回到游戏中练习。,"1. Open Replay from the lobby and select a past game. Use the playback bar, step buttons, or timeline to inspect each placement and its effect on line clears, attacks, and the stack.\n\n2. The left panel shows overall metrics and AI loss for the current move. Read each score in the context of the board. N/A means the move has no valid score; it does not mean the placement was best.\n\n3. Click ? on the board or “Compare suggested move” to inspect AI candidate routes and compare their placements and resulting space with yours. Treat these routes as suggestions. Pick one improvement you can explain, then practice it in a game.",1. ロビーからリプレイを開き、過去の対局を選びます。下部のシークバー、前後の手ボタン、またはタイムラインで各手を確認し、配置・ライン消去・攻撃・積み上がりの変化を見ます。\n\n2. 左側には対局全体の指標と現在の手のAI損失が表示されます。盤面の状況と合わせて読み取りましょう。「該当なし」は有効な評価がないことを示し、最善の配置という意味ではありません。\n\n3. 盤面の「?」または「参考の置き方を見る」を押すとAIの候補ルートを確認できます。自分の配置や次の手のための空間と比べましょう。候補は参考情報です。理由を説明できる改善点を一つ選び、実戦で試してください。
+TXT_GUIDE_REPLAY_PLACEHOLDER_BODY,1. 从大厅进入复盘系统，选择一场历史对局。使用底部进度条、前后步按钮或右侧时间线定位每一手，观察落点、消行、攻击和堆叠变化。\n\n2. 左侧显示整局指标及当前步的 AI 损失。结合当时的盘面理解分数；「暂无」表示该步没有有效评分，不代表最佳落点。\n\n3. 点击棋盘上的「?」或「本地分析」面板中的「看看参考走法」查看 AI 候选路线，对照自己的落点与后续空间。候选路线仅供参考：先找一个能解释清楚的改进点，再回到游戏中练习。,"1. Open Replay from the lobby and select a past game. Use the playback bar, step buttons, or timeline to inspect each placement and its effect on line clears, attacks, and the stack.\n\n2. The left panel shows overall metrics and AI loss for the current move. Read each score in the context of the board. N/A means the move has no valid score; it does not mean the placement was best.\n\n3. Click ? on the board or “Compare suggested move” to inspect AI candidate routes and compare their placements and resulting space with yours. Treat these routes as suggestions. Pick one improvement you can explain, then practice it in a game.",1. ロビーからリプレイを開き、過去の対局を選びます。下部のシークバー、前後の手ボタン、またはタイムラインで各手を確認し、配置・ライン消去・攻撃・積み上がりの変化を見ます。\n\n2. 左側には対局全体の指標と現在の手のAI損失が表示されます。盤面の状況と合わせて読み取りましょう。「該当なし」は有効な評価がないことを示し、最善の配置という意味ではありません。\n\n3. 盤面の「?」または「参考の置き方を見る」を押すとAIの候補ルートを確認できます。自分の配置や次の手のための空間と比べましょう。候補は参考情報です。理由を説明できる改善点を一つ選び、実戦で試してください。
 TXT_HANDLING,操作手感,HANDLING,ハンドリング
 TXT_HANDLING_HINT,与 TETR.IO 相同：DAS 自动移动延迟 · ARR 移动间隔 · SDF 软降倍率 · DCD 旋转后 DAS 截断（单位：帧）,Same as TETR.IO: DAS auto-shift delay · ARR repeat rate · SDF soft drop factor · DCD DAS cut delay (in frames),TETR.IO と同じ：DAS 自動移動遅延 · ARR 移動間隔 · SDF ソフトドロップ倍率 · DCD 回転後の DAS カット（フレーム）
 TXT_STORAGE_PAUSED,部分记录保存已暂停，游戏可以继续。旧记录已保留。,Some recording has paused. You can keep playing. Existing records are retained.,一部の記録保存を停止しました。ゲームは続行できます。既存の記録は保持されます。
@@ -447,22 +447,21 @@ TXT_TETRIS33_AUTO,自动,AUTO,自動
 TXT_TETRIS33_ATTACK_READY,准备攻击,ATTACK READY,攻撃準備完了
 TXT_TETRIS33_INCOMING,受到攻击 +%d,INCOMING +%d,被攻撃 +%d
 TXT_TETRIS33_ATTACK,攻击 %s +%d,ATTACK %s +%d,攻撃 %s +%d
-TXT_AYAO_NAME,阿咬,Ayao,阿咬
 TXT_AYAO_LOCAL,本地分析,Local review,ローカル分析
 TXT_AYAO_ADVICE_HEADING,下一步可以这样做,TRY NEXT,次の一手のヒント
-TXT_AYAO_WAITING,陪你一起看回放,Your replay companion,リプレイのおとも
+TXT_AYAO_WAITING,尚未选择回放,No replay selected,リプレイ未選択
 TXT_AYAO_WELCOME_TITLE,一块一块，慢慢来,One piece at a time,一つずつ、ゆっくり
-TXT_AYAO_WELCOME_BODY,我是阿咬。选一局回放，我陪你看看每一步。,I’m Ayao. Pick a replay and we’ll look at each move together.,阿咬だよ。リプレイを選んで、一手ずつ一緒に見ていこう。
+TXT_AYAO_WELCOME_BODY,选择一局回放，查看每一步的落子和建议。,Select a replay to see each placement and its advice.,リプレイを選ぶと、一手ごとの配置とアドバイスを確認できます。
 TXT_AYAO_WELCOME_ADVICE,每次只关注一个小变化，把好习惯慢慢留下来。,"Focus on one small change at a time, and keep building good habits.",一度に小さな変化を一つだけ見て、いい習慣を増やしていこう。
 TXT_AYAO_STEP,第 %d / %d 步,Step %d / %d,%d / %d 手目
-TXT_AYAO_COLLAPSE,收起阿咬的点评,Collapse Ayao’s review,アドバイスをたたむ
-TXT_AYAO_EXPAND,展开阿咬的点评,Expand Ayao’s review,アドバイスを開く
+TXT_AYAO_COLLAPSE,收起点评,Collapse review,アドバイスをたたむ
+TXT_AYAO_EXPAND,展开点评,Expand review,アドバイスを開く
 TXT_AYAO_VIEW_PLAN,看看参考走法,Compare suggested move,参考の置き方を見る
 TXT_AYAO_HIDE_PLAN,回到我的落子,Back to my placement,自分の置き方に戻る
 TXT_AYAO_TITLE_PRAISE,这步有亮点,A good moment,いいところ発見
 TXT_AYAO_TITLE_TIP,试试这个,Try this next,次はこうしてみよう
 TXT_AYAO_TITLE_OBSERVE,看看局面,Reading the board,盤面を見てみよう
-TXT_AYAO_NO_BOARD,这步缺少完整棋盘，阿咬先不下结论。,"This step has no complete board, so I cannot assess its shape yet.",この手の盤面が揃っていないので、形の評価は保留するね。
+TXT_AYAO_NO_BOARD,这步缺少完整棋盘，暂时无法评价地形。,The board for this step is incomplete and its shape cannot be assessed.,この手の盤面が揃っていないため、形は評価できません。
 TXT_AYAO_DANGER,最高处已到 %d/%d 行，留给下一块的空间不多了。,The stack reaches row %d of %d. Space for the next piece is tight.,高さが %d/%d 段まで来ているよ。次のミノを置く余裕が少ないね。
 TXT_AYAO_NEW_HOLES,这步结束后，空洞比上一步多 %d 个，目前有 %d 个。,"After this step, there are %d more buried gaps: %d in total.",この手の後は穴が %d 個増えて、合計 %d 個になったよ。
 TXT_AYAO_FEWER_HOLES,空洞减少了 %d 个！现在还剩 %d 个，局面更好整理了。,%d buried gaps are gone! There are %d left to work through.,穴が %d 個減ったね！ あと %d 個、少し整理できたよ。

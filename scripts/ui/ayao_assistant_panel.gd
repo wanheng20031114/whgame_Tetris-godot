@@ -11,8 +11,6 @@ signal plan_requested
 @onready var plan_button: Button = %PlanButton
 @onready var toggle_button: Button = %ToggleButton
 @onready var details: VBoxContainer = %Details
-@onready var portrait: TextureRect = %Portrait
-@onready var idle_animation: AnimationPlayer = $AnimationPlayer
 @onready var advice_card: PanelContainer = %AdviceCard
 @onready var typewriter: DialogueTypewriter = $Typewriter
 
@@ -22,14 +20,12 @@ var _review: Dictionary = {}
 var _collapsed := false
 var _has_plan := false
 var _plan_preview := false
-var _reaction: Tween
 
 
 func _ready() -> void:
 	toggle_button.pressed.connect(_toggle_collapsed)
 	plan_button.pressed.connect(func(): plan_requested.emit())
 	UITheme.theme_changed.connect(_on_theme_changed)
-	portrait.pivot_offset = portrait.size * 0.5
 	_refresh_text()
 	_apply_palette()
 
@@ -42,8 +38,6 @@ func present_review(step: int, total: int, review: Dictionary, has_plan: bool) -
 	_has_plan = has_plan
 	_refresh_text(changed)
 	_apply_palette()
-	if changed and not _collapsed:
-		_react()
 
 
 func clear_review() -> void:
@@ -53,10 +47,6 @@ func clear_review() -> void:
 	_review.clear()
 	_has_plan = false
 	_plan_preview = false
-	if _reaction:
-		_reaction.kill()
-	portrait.scale = Vector2.ONE
-	body_label.modulate = Color.WHITE
 	_refresh_text()
 	_apply_palette()
 
@@ -72,9 +62,6 @@ func _notification(what: int) -> void:
 
 
 func _refresh_text(animate_review: bool = false) -> void:
-	%AssistantName.text = tr("TXT_AYAO_NAME")
-	%SourceLabel.text = tr("TXT_AYAO_LOCAL")
-	%AdviceHeading.text = tr("TXT_AYAO_ADVICE_HEADING")
 	toggle_button.text = "+" if _collapsed else "−"
 	toggle_button.tooltip_text = tr("TXT_AYAO_EXPAND" if _collapsed else "TXT_AYAO_COLLAPSE")
 	plan_button.text = tr("TXT_AYAO_HIDE_PLAN" if _plan_preview else "TXT_AYAO_VIEW_PLAN")
@@ -87,7 +74,7 @@ func _refresh_text(animate_review: bool = false) -> void:
 		body_text = tr("TXT_AYAO_WELCOME_BODY")
 		advice_text = tr("TXT_AYAO_WELCOME_ADVICE")
 	else:
-		step_label.text = (tr("TXT_AYAO_STEP") % [_current_step + 1, _total_steps]) + "\n" + tr("TXT_AYAO_AFTER_CLEAR")
+		step_label.text = (tr("TXT_AYAO_STEP") % [_current_step + 1, _total_steps]) + "  ·  " + tr("TXT_AYAO_AFTER_CLEAR")
 		title_label.text = tr(_review["title_key"])
 		body_text = _format_message(_review["body_key"], _review["body_args"])
 		advice_text = _format_message(_review["advice_key"], _review["advice_args"])
@@ -108,23 +95,7 @@ func _toggle_collapsed() -> void:
 	details.visible = not _collapsed
 	if _collapsed:
 		typewriter.finish()
-		idle_animation.pause()
-		if _reaction:
-			_reaction.kill()
-		portrait.scale = Vector2.ONE
-		body_label.modulate = Color.WHITE
-	else:
-		idle_animation.play("idle")
 	_refresh_text()
-
-
-func _react() -> void:
-	if _reaction:
-		_reaction.kill()
-	portrait.scale = Vector2.ONE
-	_reaction = create_tween()
-	_reaction.tween_property(portrait, "scale", Vector2.ONE * 1.06, 0.12).set_trans(Tween.TRANS_SINE)
-	_reaction.chain().tween_property(portrait, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_SINE)
 
 
 func _gui_input(event: InputEvent) -> void:

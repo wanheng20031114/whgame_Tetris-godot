@@ -1,4 +1,4 @@
-# 阿咬逐字提示音
+# 回放逐字提示音
 
 `ayao_dialogue_blip.wav` 原样复用本机 `arc-nice/resources/audio/ui/dialogue_blip.wav`（2026-10-30）。
 
