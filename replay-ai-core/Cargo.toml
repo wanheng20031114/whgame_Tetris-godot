@@ -1,10 +1,12 @@
 [workspace]
+resolver = "1"
 
 members = [
     "libtetris",
     "opening-book",
     "bot",
     "replay-analysis",
+    "marathon-assist",
 ]
 
 [profile.release]

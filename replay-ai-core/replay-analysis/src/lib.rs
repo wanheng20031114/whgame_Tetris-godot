@@ -3,7 +3,7 @@ use cold_clear::{BotState, Options};
 use enumset::EnumSet;
 use libtetris::{
     find_moves, Board, FallingPiece, LockResult, Move, MovementMode, Piece, PlacementKind,
-    SpawnRule,
+    PieceState, RotationState, SpawnRule, TspinStatus,
 };
 use serde::{Deserialize, Serialize};
 
@@ -91,6 +91,26 @@ pub fn make_board(state: &AnalysisState) -> Board {
     board
 }
 
+/// Convert the game's downward-positive pivot into libtetris' cell pivot.
+pub fn godot_placement(piece: Piece, rotation: RotationState, col: i32, row: i32) -> FallingPiece {
+    use RotationState::*;
+    let (dx, dy) = match (piece, rotation) {
+        (Piece::I, East) => (1, 0),
+        (Piece::I, South) => (1, -1),
+        (Piece::I, West) => (0, -1),
+        (Piece::O, East) => (0, 1),
+        (Piece::O, South) => (1, 1),
+        (Piece::O, West) => (1, 0),
+        _ => (0, 0),
+    };
+    FallingPiece {
+        kind: PieceState(piece, rotation),
+        x: col + dx,
+        y: 39 - row + dy,
+        tspin: TspinStatus::None,
+    }
+}
+
 pub fn score_placement(
     state: &AnalysisState,
     played: PlayedMove,
@@ -167,13 +187,13 @@ pub fn rank_current_moves(
     moves
 }
 
-pub fn recommend_plan(
+pub fn search_move(
     state: &AnalysisState,
-    weights: Standard,
+    weights: &Standard,
     think_nodes: u32,
     incoming_garbage: u32,
-    max_steps: usize,
-) -> Option<Recommendation> {
+    cancelled: impl Fn() -> bool,
+) -> Option<(Move, cold_clear::Info)> {
     // Cold Clear consumes the current piece to seed an empty hold. Without a
     // visible preview there is no known search generation (speculation is off).
     // Legacy snapshots can omit the queue entirely; do not initialize the bot
@@ -194,16 +214,29 @@ pub fn recommend_plan(
 
     let mut bot = BotState::new(make_board(state), options);
     for _ in 0..think_nodes {
+        if cancelled() {
+            return None;
+        }
         match bot.think() {
             Ok(thinker) => {
-                let result = thinker.think(&weights);
+                let result = thinker.think(weights);
                 bot.finish_thinking(result);
             }
             Err(_) => break,
         }
     }
 
-    let (mv, info) = bot.suggest_move(&weights, None, incoming_garbage)?;
+    bot.suggest_move(weights, None, incoming_garbage)
+}
+
+pub fn recommend_plan(
+    state: &AnalysisState,
+    weights: Standard,
+    think_nodes: u32,
+    incoming_garbage: u32,
+    max_steps: usize,
+) -> Option<Recommendation> {
+    let (mv, info) = search_move(state, &weights, think_nodes, incoming_garbage, || false)?;
     let mut board = make_board(state);
     let mut steps = Vec::new();
     let plan = info.plan();

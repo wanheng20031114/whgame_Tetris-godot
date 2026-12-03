@@ -15,6 +15,7 @@ signal open_replay()
 
 @onready var lbl_player_name: Label = %PlayerNameLabel
 @onready var card_marathon: PanelContainer = %CardMarathon
+@onready var assist_menu: MenuButton = %AssistMenu
 @onready var card_guide: PanelContainer = %CardGuide
 @onready var card_multiplayer: PanelContainer = %CardMultiplayer
 @onready var btn_stats: Button = %BtnStats
@@ -70,11 +71,15 @@ func _ready() -> void:
 	card_multiplayer.focus_mode = Control.FOCUS_ALL
 	card_replay.focus_mode = Control.FOCUS_ALL
 	# 与场景中的 2×2 网格一致；方向键由 Godot 的原生焦点系统处理。
-	card_marathon.focus_neighbor_right = card_guide.get_path()
+	card_marathon.focus_neighbor_right = assist_menu.get_path()
+	assist_menu.focus_neighbor_left = card_marathon.get_path()
+	assist_menu.focus_neighbor_right = card_guide.get_path()
+	assist_menu.focus_neighbor_top = btn_stats.get_path()
+	assist_menu.focus_neighbor_bottom = card_multiplayer.get_path()
 	card_marathon.focus_neighbor_bottom = card_multiplayer.get_path()
 	card_marathon.focus_neighbor_top = btn_stats.get_path()
 	card_marathon.focus_neighbor_left = card_marathon.get_path()
-	card_guide.focus_neighbor_left = card_marathon.get_path()
+	card_guide.focus_neighbor_left = assist_menu.get_path()
 	card_guide.focus_neighbor_bottom = card_replay.get_path()
 	card_guide.focus_neighbor_top = btn_settings.get_path()
 	card_guide.focus_neighbor_right = card_guide.get_path()

@@ -6,10 +6,10 @@ use std::time::{Duration, Instant};
 
 use cold_clear::evaluation::{Evaluator, Standard};
 use libtetris::{
-    Board, FallingPiece, LockResult, Piece, PieceState, PlacementKind, RotationState, TspinStatus,
+    Board, FallingPiece, LockResult, Piece, PlacementKind, RotationState, TspinStatus,
 };
 use replay_analysis::{
-    make_board, rank_current_moves, recommend_plan, AnalysisState, PlanStep, RankedMove,
+    godot_placement, make_board, rank_current_moves, recommend_plan, AnalysisState, PlanStep, RankedMove,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -437,32 +437,11 @@ fn falling_piece_from_snapshot(snap: &Value, piece: Piece) -> Option<FallingPiec
         2 => RotationState::South,
         _ => RotationState::West,
     };
-    // Godot uses fixed bounding-box pivots for I and O. libtetris rotates all
-    // pieces around an integer cell, so these orientations need a translation
-    // in its upward-positive coordinates to preserve the same occupied cells.
-    let (offset_x, offset_y) = match (piece, rotation) {
-        (Piece::I, RotationState::East) => (1, 0),
-        (Piece::I, RotationState::South) => (1, -1),
-        (Piece::I, RotationState::West) => (0, -1),
-        (Piece::O, RotationState::East) => (0, 1),
-        (Piece::O, RotationState::South) => (1, 1),
-        (Piece::O, RotationState::West) => (1, 0),
-        _ => (0, 0),
-    };
-    Some(FallingPiece {
-        kind: PieceState(piece, rotation),
-        x: col + offset_x,
-        y: 39 - godot_row + offset_y,
-        tspin: if snap
-            .get("is_t_spin")
-            .and_then(Value::as_bool)
-            .unwrap_or(false)
-        {
-            TspinStatus::Full
-        } else {
-            TspinStatus::None
-        },
-    })
+    let mut placement = godot_placement(piece, rotation, col, godot_row);
+    if snap.get("is_t_spin").and_then(Value::as_bool).unwrap_or(false) {
+        placement.tspin = TspinStatus::Full;
+    }
+    Some(placement)
 }
 
 fn board_after_clear(snap: &Value) -> Option<Vec<Vec<bool>>> {

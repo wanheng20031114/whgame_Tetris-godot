@@ -5,6 +5,10 @@ extends TextureButton
 
 signal landing_preview_changed(enabled: bool)
 
+enum AssistLevel { MANUAL, TIPS, PLACEMENT, TAKEOVER }
+const ASSIST_SECTION := "Marathon"
+const ASSIST_KEY := "assist_level"
+
 # --- 常量定义 ---
 
 # 游戏内可绑定的操作列表
@@ -59,6 +63,7 @@ static var _default_events_by_action: Dictionary = {}
 # --- 界面组件引用 ---
 
 var landing_preview_enabled := true
+var marathon_assist := AssistLevel.MANUAL
 
 var canvas_layer: CanvasLayer        # 顶层画布，用于悬浮显示菜单
 var panel: PanelContainer           # 菜单主面板
@@ -116,6 +121,9 @@ func _ready() -> void:
 		if config.load(_get_settings_path()) != OK:
 			config.clear()
 		landing_preview_enabled = bool(config.get_value(SECTION_DISPLAY, LANDING_PREVIEW_KEY, true))
+		var saved_assist: Variant = config.get_value(ASSIST_SECTION, ASSIST_KEY, AssistLevel.MANUAL)
+		if saved_assist is int and saved_assist in AssistLevel.values():
+			marathon_assist = saved_assist as AssistLevel
 		VisualEffects.load_settings(config)
 		var loc := str(config.get_value(SECTION_SETTINGS, "locale", "")).strip_edges().to_lower()
 		TranslationServer.set_locale(_detect_locale_from_system() if loc.is_empty() else loc)
@@ -413,6 +421,10 @@ func bind_landing_preview_toggle(button: BaseButton) -> void:
 	button.set_pressed_no_signal(landing_preview_enabled)
 	landing_preview_changed.connect(button.set_pressed_no_signal)
 	button.toggled.connect(_on_landing_preview_toggled)
+
+func set_marathon_assist(level: AssistLevel) -> void:
+	marathon_assist = level
+	_save_setting(ASSIST_SECTION, ASSIST_KEY, level)
 
 func _on_landing_preview_toggled(enabled: bool) -> void:
 	landing_preview_enabled = enabled

@@ -16,11 +16,21 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/piece_preview.tscn" id="preview_slot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/next_piece_queue.tscn" id="preview_queue"]
 [ext_resource type="AudioStream" path="res://audio/move_scrape.wav" id="audio_move"]
+[ext_resource type="Script" path="res://scripts/game/marathon_assist.gd" id="assist"]
+[ext_resource type="Script" path="res://scripts/game/marathon_assist_overlay.gd" id="assist_overlay"]
 
 [ext_resource type="AudioStream" path="res://audio/bgm.ogg" id="audio_bgm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_game_over_dim"]
 bg_color = Color(0, 0, 0, 0.78)
+
+[sub_resource type="Gradient" id="Gradient_assist_trail"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.65, 0.45, 1, 0, 0.8, 0.66, 1, 0.38, 0.97, 0.9, 1, 0.82)
+
+[sub_resource type="Curve" id="Curve_assist_trail"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="GameScene" type="Node2D" unique_id=1516746159]
 script = ExtResource("1_game")
@@ -102,12 +112,70 @@ unique_name_in_owner = true
 script = ExtResource("3_piece")
 cell_size = 29.0
 
+[node name="AssistOverlay" type="Node2D" parent="Board/PieceClip"]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+texture_filter = 4
+script = ExtResource("assist_overlay")
+
+[node name="DragTrail" type="Line2D" parent="Board/PieceClip/AssistOverlay"]
+z_index = -2
+width = 11.0
+width_curve = SubResource("Curve_assist_trail")
+gradient = SubResource("Gradient_assist_trail")
+joint_mode = 2
+end_cap_mode = 2
+antialiased = true
+
 [node name="CurrentPiece" type="Node2D" parent="Board/PieceClip" unique_id=1401558132]
 unique_name_in_owner = true
 script = ExtResource("3_piece")
 cell_size = 29.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=329423042]
+
+[node name="AssistPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+offset_left = 205.0
+offset_top = 220.0
+offset_right = 420.0
+offset_bottom = 310.0
+mouse_filter = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Content" type="VBoxContainer" parent="HUD/AssistPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="HBoxContainer" parent="HUD/AssistPanel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="AssistIcon" type="TextureRect" parent="HUD/AssistPanel/Content/Heading"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AssistTitle" type="Label" parent="HUD/AssistPanel/Content/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="AssistDetail" type="Label" parent="HUD/AssistPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
 
 [node name="LandingPreviewToggle" parent="HUD" instance=ExtResource("landing_preview")]
 offset_left = 540.0
@@ -246,6 +314,9 @@ offset_bottom = 630.0
 
 [node name="StructureEvaluator" type="Node" parent="." unique_id=1098745119]
 script = ExtResource("12_dinhu")
+
+[node name="MarathonAssist" type="Node" parent="."]
+script = ExtResource("assist")
 
 [node name="SfxMove" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("audio_move")

@@ -11,6 +11,7 @@ extends TetrisCore
 @onready var label_game_over: Label = %GameOverLabel
 @onready var label_spin_text: Label = $HUD/SpinTextLabel
 @onready var label_combo_text: Label = $HUD/ComboTextLabel
+@onready var assist: MarathonAssist = $MarathonAssist
 
 @onready var bgm: AudioStreamPlayer = $BGM
 @onready var sfx_planting: AudioStreamPlayer = $SfxPlanting
@@ -85,12 +86,34 @@ func _notification(what: int) -> void:
 		_update_texts()
 
 func _process(delta: float) -> void:
-	process_logic(delta)
+	if not assist.advance(delta):
+		process_logic(delta)
 
 	# 更新单人受攻击条与入场计时。
 	if not game_over and not paused:
 		_update_single_player_garbage(delta)
 		_update_danger_warning_state()
+
+func _activate_piece(piece_type: PieceData.Type, after_clear: bool = false) -> bool:
+	var spawned := super._activate_piece(piece_type, after_clear)
+	if spawned:
+		assist.begin_piece()
+	return spawned
+
+func _handle_piece_input(event: InputEvent) -> void:
+	if assist.controlling:
+		for action in PIECE_ACTIONS:
+			if event.is_action(action):
+				get_viewport().set_input_as_handled()
+				break
+		return
+	super._handle_piece_input(event)
+
+func _update_ghost(enabled: bool) -> void:
+	if assist.controlling:
+		ghost_piece.hide()
+		return
+	super._update_ghost(enabled)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# 仅在结算面板显示时拦截取消键，避免误退出。
@@ -288,6 +311,7 @@ func _lock_piece() -> void:
 	_spawn_next_piece(cleared > 0)
 
 func _on_game_over() -> void:
+	assist.stop()
 	if label_game_over:
 		label_game_over.text = tr("TXT_GAME_OVER")
 		label_game_over.visible = true

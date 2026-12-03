@@ -10,6 +10,21 @@ TXT_LANGUAGE,语言,LANGUAGE,言語
 TXT_RESOLUTION,分辨率,RESOLUTION,解像度
 TXT_FULLSCREEN,全屏,FULLSCREEN,フルスクリーン
 TXT_LANDING_PREVIEW,落点预览,Landing preview,落下位置プレビュー
+TXT_MARATHON_ASSIST,马拉松辅助,Marathon assist,マラソンのアシスト
+TXT_ASSIST_MANUAL,无介入,Manual play,アシストなし
+TXT_ASSIST_TIPS,要点提示,Coaching tips,こつ
+TXT_ASSIST_PLACEMENT,建议落位,Placement guide,おすすめの置き場所
+TXT_ASSIST_TAKEOVER,自动接管,Auto placement,おまかせ操作
+TXT_ASSIST_MANUAL_DESC,由你决定每一块怎么放。,Choose every placement yourself.,すべてのミノを自分で操作します。
+TXT_ASSIST_TIPS_DESC,根据场上地形给出一条操作要点。,Get a short tip for the current board.,盤面に合わせたこつを表示します。
+TXT_ASSIST_PLACEMENT_DESC,方块出场三秒后，用薄荷色轮廓标出建议落位。,A mint outline shows a suggested landing after three seconds.,ミノが出て3秒たつと、おすすめの位置にミント色の輪郭が現れます。
+TXT_ASSIST_TAKEOVER_DESC,方块出场三秒后，辅助会接管这一块并将它放好。,After three seconds the assist takes over and places this piece.,ミノが出て3秒たつと、アシストが操作を引き継いで固定します。
+TXT_ASSIST_GUIDE_ACTIVE,薄荷色轮廓标出了建议落位。,Aim for the mint outline.,ミント色の輪郭を目安に置いてみよう。
+TXT_ASSIST_TAKING_OVER,正在引导这块方块入位。,Guiding this piece into place.,このミノを置いています。
+TXT_ASSIST_SEARCHING,正在寻找可行的落位…,Finding a reachable placement…,置ける位置を探しています…
+TXT_ASSIST_UNAVAILABLE,当前平台尚未安装落位引擎。,The placement engine is unavailable on this platform.,この環境では配置エンジンを利用できません。
+TXT_ASSIST_TIP_I,看看凹槽的深度，再决定长条要横放还是竖放。,Check the depth of the well before turning the I piece.,溝の深さを見て、Iミノを縦にするか横にするか決めよう。
+TXT_ASSIST_TIP_O,方块底部有两格宽，找相邻且等高的两列。,Look for two adjacent columns of equal height for the O piece.,Oミノは底が2マス。高さが同じ列を隣り合わせで探そう。
 TXT_MASTER_VOLUME,总体音量,MASTER VOLUME,全体音量
 TXT_FX_SETTINGS,对局光效,GAME EFFECTS,対戦エフェクト
 TXT_FX_DROP_TRAIL,硬降拖影,Hard drop trail,ハードドロップの残像
