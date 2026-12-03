@@ -82,7 +82,7 @@ func _process(_delta: float) -> void:
 	elif state == WebSocketPeer.STATE_CLOSED:
 		if _is_connecting:
 			_is_connecting = false
-			_last_connect_error = "Connection closed before handshake."
+			_last_connect_error = "TXT_CONNECTION_CLOSED_HANDSHAKE"
 			connection_failed.emit(_last_connect_error)
 		if _is_server_connected:
 			_is_server_connected = false
@@ -339,7 +339,7 @@ func _reject_packet() -> void:
 
 
 func _protocol_error() -> void:
-	_last_connect_error = "Invalid or oversized server message."
+	_last_connect_error = "TXT_INVALID_SERVER_MESSAGE"
 	server_error.emit("invalid_server_message", {})
 	disconnect_from_server()
 

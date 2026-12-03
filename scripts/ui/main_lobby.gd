@@ -167,8 +167,8 @@ func _update_texts() -> void:
 		lbl_replay.text = tr("TXT_REPLAY")
 
 
-	if lbl_player_name and not _current_pname.is_empty():
-		lbl_player_name.text = _current_pname
+	if lbl_player_name:
+		lbl_player_name.text = _current_pname if not _current_pname.is_empty() else tr("TXT_PLAYER")
 
 	# 右上角数据按钮的tooltip跟随语言切换
 	if btn_stats:

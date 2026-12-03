@@ -12,11 +12,11 @@ TXT_FULLSCREEN,全屏,FULLSCREEN,フルスクリーン
 TXT_LANDING_PREVIEW,落点预览,Landing preview,落下位置プレビュー
 TXT_MARATHON_ASSIST,马拉松辅助,Marathon assist,マラソンのアシスト
 TXT_ASSIST_MANUAL,无介入,Manual play,アシストなし
-TXT_ASSIST_TIPS,要点提示,Coaching tips,こつ
+TXT_ASSIST_TIPS,要点提示,Coaching tips,ヒント
 TXT_ASSIST_PLACEMENT,建议落位,Placement guide,おすすめの置き場所
 TXT_ASSIST_TAKEOVER,自动接管,Auto placement,おまかせ操作
 TXT_ASSIST_MANUAL_DESC,由你决定每一块怎么放。,Choose every placement yourself.,すべてのミノを自分で操作します。
-TXT_ASSIST_TIPS_DESC,根据场上地形给出一条操作要点。,Get a short tip for the current board.,盤面に合わせたこつを表示します。
+TXT_ASSIST_TIPS_DESC,根据场上地形给出一条操作要点。,Get a short tip for the current board.,盤面に合わせたヒントを表示します。
 TXT_ASSIST_PLACEMENT_DESC,方块出场三秒后，用薄荷色轮廓标出建议落位。,A mint outline shows a suggested landing after three seconds.,ミノが出て3秒たつと、おすすめの位置にミント色の輪郭が現れます。
 TXT_ASSIST_TAKEOVER_DESC,方块出场三秒后，辅助会接管这一块并将它放好。,After three seconds the assist takes over and places this piece.,ミノが出て3秒たつと、アシストが操作を引き継いで固定します。
 TXT_ASSIST_GUIDE_ACTIVE,薄荷色轮廓标出了建议落位。,Aim for the mint outline.,ミント色の輪郭を目安に置いてみよう。
@@ -34,7 +34,7 @@ TXT_FX_FULL,最强,Full,強
 TXT_FX_LIGHT,轻量,Light,軽量
 TXT_FX_OFF,关闭,Off,オフ
 TXT_THEME,主题,THEME,テーマ
-TXT_INITIALIZE,初始化,INITIALIZE,初期化
+TXT_INITIALIZE,进入游戏,START,はじめる
 TXT_ENTER_NAME,输入用户名,ENTER NAME,名前を入力
 TXT_CALLSIGN,用户名：,NAME:,名前：
 TXT_CONNECTING,中继连接中...,CONNECTING TO RELAY...,リレーに接続中...
@@ -42,7 +42,7 @@ TXT_WELCOME,欢迎,WELCOME,ようこそ
 TXT_MARATHON,马拉松模式,MARATHON,マラソン
 TXT_MULTIPLAYER,多人对战,ONLINE,オンライン対戦
 TXT_RESTART,重新开始,RESTART,リスタート
-TXT_RETURN_LOBBY,返回大厅,RETURN LOBBY,ロビーへ戻る
+TXT_RETURN_LOBBY,返回大厅,RETURN TO LOBBY,ロビーへ戻る
 TXT_MARATHON_DESC,一个人进行练习，熟悉操作、堆叠和节奏。,"PRACTICE SOLO\nBUILD CONTROL\nAND RHYTHM","一人で練習して\n操作・積み方・\nリズムを身につける"
 TXT_MULTIPLAYER_DESC,连接服务器，与其他玩家进行 1v1 或多人对战。,"CONNECT ONLINE\nPLAY 1V1 OR\nMULTIPLAYER","サーバーに接続して\n1v1やマルチ対戦を\n遊ぶ"
 TXT_OK,确定,OK,OK
@@ -80,9 +80,9 @@ TXT_LOBBY_TITLE,游戏大厅,GAME LOBBY,ゲームロビー
 TXT_LOBBY_FETCHING_ROOMS,正在获取房间列表...,Fetching room list...,ルーム一覧を取得中...
 TXT_REFRESH_LIST,刷新列表,REFRESH LIST,一覧を更新
 TXT_CREATE_ROOM,创建房间,CREATE ROOM,ルーム作成
-TXT_CREATE_1V1_ROOM,创建1v1房间,CREATE 1v1 ROOM,1v1ルーム作成
-TXT_CREATE_TETRIS33_ROOM,创建tetris33房间,CREATE tetris33 ROOM,tetris33ルーム作成
-TXT_START_TETRIS33,开始tetris33,START tetris33,tetris33開始
+TXT_CREATE_1V1_ROOM,创建 1v1 房间,CREATE 1V1 ROOM,1v1 ルーム作成
+TXT_CREATE_TETRIS33_ROOM,创建 Tetris 33 房间,CREATE TETRIS 33 ROOM,Tetris 33 ルーム作成
+TXT_START_TETRIS33,开始 Tetris 33,START TETRIS 33,Tetris 33 開始
 TXT_CLOSE_ROOM,解散房间,CLOSE ROOM,ルーム解散
 TXT_LEAVE_ROOM,离开房间,LEAVE ROOM,ルーム退出
 TXT_CLOSING_ROOM,正在解散房间...,Closing room...,ルーム解散中...
@@ -91,15 +91,15 @@ TXT_ROOM_CLOSED,房间已解散，已回到大厅等待状态,Room closed. Back 
 TXT_ROOM_CLOSED_OWNER_LEFT,房主离开，房间已解散，已回到大厅等待状态,Host left. Room closed. Back in lobby.,ホストが退出したためルームが解散されました。ロビーに戻りました。
 TXT_ROOM_LEFT,已离开房间,Left room,ルームから退出しました
 TXT_ALREADY_IN_ROOM,你已经在房间中，不能创建或加入其他房间,You are already in a room.,すでにルーム内にいるため作成や参加はできません
-TXT_TETRIS33_ROOM_INFO,tetris33房间：%d/%d，至少%d人可开始,tetris33 room %d/%d minimum %d to start,tetris33ルーム %d/%d 最低%d人で開始
-TXT_TETRIS33_STARTING_REQUEST,正在开始tetris33...,Starting tetris33...,tetris33開始中...
-TXT_TETRIS33_STARTING,tetris33即将开始...,tetris33 starting...,tetris33開始します...
+TXT_TETRIS33_ROOM_INFO,Tetris 33 房间：%d/%d（至少 %d 人可开始）,"Tetris 33 room: %d/%d (min %d to start)",Tetris 33 ルーム：%d/%d（最低 %d 人で開始）
+TXT_TETRIS33_STARTING_REQUEST,正在开始 Tetris 33...,Starting Tetris 33...,Tetris 33 を開始中...
+TXT_TETRIS33_STARTING,Tetris 33 即将开始...,Tetris 33 starting soon...,まもなく Tetris 33 を開始します...
 TXT_TETRIS33_REMATCH_READY,比赛结束，等待重开确认,Match finished. Vote for rematch.,試合終了。再戦確認待ち
 TXT_TETRIS33_REMATCH_WAITING,重开确认：%d/%d,Rematch votes: %d/%d,再戦確認：%d/%d
 TXT_TETRIS33_REMATCH_DECLINED,有人返回大厅，不能重开,A player left. Rematch disabled.,退出者あり。再戦不可
-TXT_YOU_ARE_HOST,你是房主,You are host.,あなたがホストです
+TXT_YOU_ARE_HOST,你是房主,You are the host.,あなたがホストです
 TXT_WAITING_HOST,等待房主开始,Waiting for host.,ホストの開始を待っています
-TXT_DISCONNECT_BACK,断开并返回,DISCONNECT AND BACK,切断して戻る
+TXT_DISCONNECT_BACK,断开并返回,DISCONNECT & BACK,切断して戻る
 TXT_NO_ROOMS,当前没有房间，点击刷新或创建新房间,No rooms. Refresh or create a new room.,ルームがありません。更新または新規作成してください。
 TXT_FOUND_ROOMS,找到 %d 个房间,Found %d rooms,ルームが %d 件見つかりました
 TXT_ROOM_ENTRY,%s (%s) - 人数: %d/2,%s (%s) - Players: %d/2,%s (%s) - プレイヤー: %d/2
@@ -108,14 +108,14 @@ TXT_ROOM_CREATED_WAIT,房间创建成功: %s\n等待对手加入...,Room created
 TXT_ROOM_JOINED_PREP,成功加入房间: %s\n准备开始游戏...,Joined room: %s\nPreparing game...,ルーム参加成功: %s\nゲーム開始準備中...
 TXT_OPPONENT_FOUND_STARTING,找到对手: %s！游戏即将开始...,Opponent found: %s! Starting soon...,対戦相手: %s が見つかりました。まもなく開始...
 TXT_CREATING_ROOM,正在创建房间...,Creating room...,ルーム作成中...
-TXT_ROOM_NAME_TEMPLATE,%s's room,%s's room,%s のルーム
+TXT_ROOM_NAME_TEMPLATE,%s 的房间,%s's room,%s のルーム
 TXT_PLAYER_LOCAL,你 (本地玩家),You (Local),あなた（ローカル）
 TXT_WAITING_CONNECT,等待连接...,Waiting for connection...,接続待ち...
 TXT_BATTLE_IN_PROGRESS,对战中...,Battle in progress...,対戦中...
 TXT_YOU_LOST,你输了！,You lost!,あなたの負けです！
 TXT_OPPONENT_DEFEATED,对手已阵亡，你赢了！,Opponent defeated. You win!,相手が倒れました。あなたの勝ちです！
 TXT_OPPONENT_LEFT,对手已断开连接,Opponent disconnected,対戦相手が切断しました
-TXT_CLICK_BACK_LOBBY,点击返回大厅,Click to return lobby,クリックしてロビーへ戻る
+TXT_CLICK_BACK_LOBBY,点击返回大厅,Click to return to lobby,クリックしてロビーへ戻る
 TXT_VICTORY,胜利！,Victory!,勝利！
 TXT_OPPONENT_LEFT_TITLE,对手离开了,Opponent left,対戦相手が退出しました
 TXT_REMATCH,再来一局,REMATCH,再戦
@@ -146,12 +146,12 @@ TXT_PLAYER,玩家,PLAYER,プレイヤー
 TXT_TOTAL_LINES,总消行,TOTAL LINES,総消去ライン
 TXT_TOTAL_PIECES,总方块数,TOTAL PIECES,総ブロック数
 TXT_BEST_LINES,最高消行,BEST LINES,最高ライン
-TXT_BEST_PPS,最大PPS(每秒落块数),BEST PPS(Pieces Per Second),最大PPS(秒間ブロック数)
-TXT_BEST_APM,最大APM(每分钟攻击数),BEST APM(Attacks Per Minute),最大APM(分間攻撃数)
-TXT_AVG_PPS,平均PPS(每秒落块数),AVG PPS(Pieces Per Second),平均PPS(秒間ブロック数)
-TXT_AVG_APM,平均APM(每分钟攻击数),AVG APM(Attacks Per Minute),平均APM(分間攻撃数)
-TXT_AVG_APP,平均APP(每块攻击数),AVG APP(Attacks Per Piece),平均APP(ブロックあたりの攻撃)
-TXT_AVG_KPP,平均KPP(每块按键数),AVG KPP(Keys Per Piece),平均KPP(ブロックあたりのキー入力数)
+TXT_BEST_PPS,最大 PPS（每秒落块数）,BEST PPS (Pieces Per Second),最大 PPS（秒間ブロック数）
+TXT_BEST_APM,最大 APM（每分钟攻击数）,BEST APM (Attacks Per Minute),最大 APM（分間攻撃数）
+TXT_AVG_PPS,平均 PPS（每秒落块数）,AVG PPS (Pieces Per Second),平均 PPS（秒間ブロック数）
+TXT_AVG_APM,平均 APM（每分钟攻击数）,AVG APM (Attacks Per Minute),平均 APM（分間攻撃数）
+TXT_AVG_APP,平均 APP（每块攻击数）,AVG APP (Attacks Per Piece),平均 APP（ブロックあたりの攻撃）
+TXT_AVG_KPP,平均 KPP（每块按键数）,AVG KPP (Keys Per Piece),平均 KPP（ブロックあたりのキー入力数）
 TXT_AVG_SCORE,平均分,AVG SCORE,平均スコア
 TXT_TIME,时间,TIME,時間
 TXT_SESSION,对局,SESSION,対局
@@ -160,7 +160,7 @@ TXT_DURATION,时长,DURATION,時間
 TXT_PIECES,方块,PIECES,ブロック
 TXT_KEYS,按键,KEYS,キー
 TXT_DAMAGE,伤害,DAMAGE,ダメージ
-TXT_CLEAR_BREAKDOWN,单消双消三消四消,Single/Double/Triple/Tetris,シングル/ダブル/トリプル/テトリス
+TXT_CLEAR_BREAKDOWN,单消/双消/三消/四消,Single/Double/Triple/Tetris,シングル/ダブル/トリプル/テトリス
 TXT_TSPIN_CLEARS,T-Spin消行,T-Spin Clears,Tスピン消去
 TXT_SPIN_CLEARS,Spin消行,Spin Clears,スピン消去
 TXT_MAX_COMBO,最大连击,Max Combo,最大コンボ
@@ -187,7 +187,7 @@ TXT_REPLAY_RADAR_ATTACK_TOOLTIP,火力：由 APM 映射为 0-100 分，越高代
 TXT_REPLAY_RADAR_EFFICIENCY_TOOLTIP,效率：由 APP 和 KPP 加权计算，兼顾每块攻击与按键简洁度。,Efficiency: Weighted from APP and KPP. It balances attack per piece with input economy.,効率：APPとKPPの加重計算です。ブロックごとの攻撃量と入力効率を見ます。
 TXT_REPLAY_RADAR_STRUCTURE_TOOLTIP,结构：由地形平整度与空洞质量计算，越高代表堆叠更健康。,Structure: Based on field flatness and hole quality. Higher means a healthier stack.,構造：地形の平らさと穴の質から計算します。高いほど積みが良好です。
 TXT_REPLAY_RADAR_STABILITY_TOOLTIP,稳定：由封闭空洞与空区碎片化计算，越高代表地形风险越低。,Stability: Based on trapped holes and empty-region fragmentation. Higher means lower field risk.,安定：埋まった穴と空白領域の分断から計算します。高いほど地形リスクが低いです。
-TXT_REPLAY_RADAR_VISION_TOOLTIP,视野：由 Spin、Tetris 与三消等高价值消行比例计算。,Vision: Based on the share of high-value clears such as Spin Tetris and triples.,視野：SpinやTetrisやトリプルなど高価値な消去の割合から計算します。
+TXT_REPLAY_RADAR_VISION_TOOLTIP,视野：由 Spin、Tetris 与三消等高价值消行比例计算。,"Vision: Based on the share of high-value clears such as Spins, Tetrises, and Triples.",視野：スピン・テトリス・トリプルなど、価値の高いライン消去の割合から計算します。
 TXT_RADAR_TREND_IMPROVED,%s 近期提升 %.0f 分。最近平均 %.1f，对比前段 %.1f。,%s improved by %.0f points recently. Recent avg %.1f vs previous %.1f.,%s は最近 %.0f 点向上。直近平均 %.1f、前期間 %.1f。
 TXT_RADAR_TREND_DECLINED,%s 近期退步 %.0f 分。最近平均 %.1f，对比前段 %.1f。,%s declined by %.0f points recently. Recent avg %.1f vs previous %.1f.,%s は最近 %.0f 点低下。直近平均 %.1f、前期間 %.1f。
 TXT_RADAR_TREND_STABLE,%s 最近变化不大，差值 %.0f 分。最近平均 %.1f，对比前段 %.1f。,%s is mostly unchanged recently with a %.0f point gap. Recent avg %.1f vs previous %.1f.,%s は最近ほぼ変化なし。差は %.0f 点。直近平均 %.1f、前期間 %.1f。
@@ -237,13 +237,13 @@ TXT_SELECT_SESSION,选择一个对局进行分析,Select a session to analyze,�
 TXT_REPLAY_SESSION_OVERVIEW,本局总览,SESSION OVERVIEW,この対局の概要
 TXT_REPLAY_QUADS,四消,QUADS,テトリス
 TXT_REPLAY_TSPINS,T-Spin,T-SPINS,T-Spin
-TXT_REPLAY_CLEAR_MIX,1/2/3/Tetris,1/2/3/Tetris,1/2/3/テトリス
+TXT_REPLAY_CLEAR_MIX,1/2/3/四消,1/2/3/Tetris,1/2/3/テトリス
 TXT_REPLAY_AI_SCORE,AI 评分,AI SCORE,AI評価
 TXT_AI_ANALYZING,AI 分析中...,AI ANALYZING...,AI分析中...
 TXT_AI_ANALYSIS_WAIT,分析耗时可能较长，请稍候,This can take a while. Please wait.,分析に時間がかかる場合があります。お待ちください
 TXT_AI_ANALYSIS_PROGRESS,正在生成分析文件 %d / %d,Generating analysis %d / %d,分析ファイル生成中 %d / %d
 TXT_AI_ANALYSIS_FAILED,AI 分析失败,AI analysis failed,AI分析に失敗
-TXT_STEP_FORMAT,Step %d / %d,Step %d / %d,Step %d / %d
+TXT_STEP_FORMAT,第 %d / %d 步,Step %d / %d,%d / %d 手目
 TXT_LOBBY_GUIDE_TITLE,教程百科,GUIDE BOOK,ガイドブック
 TXT_LOBBY_GUIDE_DESC,"学习基础知识\n攻击力计算\n技巧与复盘用法","LEARN BASICS\nDAMAGE MATH\nSKILLS & REPLAY","基礎知識から\n攻撃力計算・技術・\nリプレイ活用まで"
 TXT_GUIDE_BACK,返回大厅,Back to Lobby,ロビーへ戻る
@@ -264,7 +264,7 @@ TXT_GUIDE_CONCEPT,介绍,Intro,紹介
 TXT_GUIDE_WHY,适用场景,When to Use,使う場面
 TXT_GUIDE_VALUE,收益,Benefit,得られるもの
 TXT_GUIDE_STEPS,操作顺序,Steps,操作手順
-TXT_GUIDE_MISTAKES,Tips,Tips,Tips
+TXT_GUIDE_MISTAKES,操作要点,Tips,ポイント
 TXT_GUIDE_ENTER_SIM,进入固定场景模拟,ENTER SIMULATION,シミュレーション開始
 TXT_GUIDE_NEXT_CH,下一章,NEXT CHAPTER,次へ
 TXT_GUIDE_PREV_CH,上一章,PREVIOUS CHAPTER,前へ
@@ -277,7 +277,7 @@ TXT_GUIDE_EXIT_SIM,退出模拟,EXIT SIM,シミュレーション終了
 TXT_GUIDE_CH1_TITLE,Wall Kick 踢墙,Wall Kick,Wall Kick
 TXT_GUIDE_CH1_TAG,机制,Mechanics,メカニクス
 TXT_GUIDE_CH1_TIME,3 分钟,3 mins,3分
-TXT_GUIDE_CH1_SUMMARY,旋转被墙或堆叠挡住时，系统会尝试把方块挪到附近位置。,When rotation is blocked the system tries nearby offsets to complete it.,回転が壁や地形に当たる時、システムは近くの位置へずらして回転できるか試します。
+TXT_GUIDE_CH1_SUMMARY,旋转被墙或堆叠挡住时，系统会尝试把方块挪到附近位置。,"When rotation is blocked, the system tries nearby offsets to complete it.",回転が壁や地形に当たる時、システムは近くの位置へずらして回転できるか試します。
 TXT_GUIDE_CH1_CONCEPT,"Wall Kick 是 SRS 旋转系统的一部分。按下旋转后，如果方块会撞墙或撞到已有方块，系统不会立刻判定失败，而是按固定顺序尝试几个偏移位置。\n\n只要其中一个位置能放下，方块就会一边旋转、一边被“踢”到那个位置。","Wall Kick is part of SRS. When a rotation would collide with a wall or stack, the game checks several offsets in order.\n\nIf one offset is valid, the piece rotates and shifts into that position.","Wall Kick は SRS の一部です。回転後に壁や地形と重なる場合、ゲームは決まった順番でいくつかのずらし位置を試します。\n\n置ける位置があれば、ブロックは回転しながらその位置へ移動します。"
 TXT_GUIDE_CH1_WHY_1,贴墙时完成旋转,Rotate while touching a wall,壁に接した状態で回転したい時
 TXT_GUIDE_CH1_WHY_2,把方块旋进狭窄入口,Spin into a narrow opening,狭い入口へSpinしたい時
@@ -298,7 +298,7 @@ TXT_GUIDE_CH2_CONCEPT,"Combo 指连续多次清线。每次方块锁定后只要
 TXT_GUIDE_CH2_WHY_1,地形已经很高，需要边降高度边反击,The stack is high and you need to lower it while attacking,地形が高く、下げながら攻撃したい時
 TXT_GUIDE_CH2_WHY_2,手里连续有适合补线的小块,You have pieces that can keep filling the gap,溝を埋め続けられるブロックが続く時
 TXT_GUIDE_CH2_WHY_3,想用低风险方式持续给对手压力,You want steady pressure with low risk,低リスクで圧力をかけ続けたい時
-TXT_GUIDE_CH2_VALUE,从 Combo 1（第二次连续消行）开始会有额外攻击力。连击越长，额外行数越高，并且会叠加在本次清线本身的攻击力上。,Bonus damage starts at Combo 1, which is the second consecutive clear. Longer Combos add more damage on top of the current clear.,Combo 1（2回目の連続消去）から追加攻撃力が入ります。Combo が長いほど、本来の消去攻撃力に追加分が乗ります。
+TXT_GUIDE_CH2_VALUE,从 Combo 1（第二次连续消行）开始会有额外攻击力。连击越长，额外行数越高，并且会叠加在本次清线本身的攻击力上。,"Bonus damage starts at Combo 1, which is the second consecutive clear. Longer Combos add more damage on top of the current clear.",Combo 1（2回目の連続消去）から追加攻撃力が入ります。Combo が長いほど、本来の消去攻撃力に追加分が乗ります。
 TXT_GUIDE_CH2_STEP_1,先留出能连续补线的竖槽,Leave a vertical gap that can be filled repeatedly,連続して埋められる縦の溝を残す
 TXT_GUIDE_CH2_STEP_2,把小块放进槽内，每一步都至少清一行,Place pieces into the gap so every move clears at least one line,毎手 1 ライン以上消えるように溝へ置く
 TXT_GUIDE_CH2_STEP_3,不要为了大消破坏下一步的入口,Do not break the next entry just to chase a bigger clear,大きく消すために次の入口を壊さない
@@ -321,16 +321,16 @@ TXT_GUIDE_CH3_STEP_3,把 T 移到槽口附近，不要直接硬塞,Move T near t
 TXT_GUIDE_CH3_STEP_4,最后用旋转卡入槽位,Rotate into the slot at the end,最後に回転で穴へ入る
 TXT_GUIDE_CH3_STEP_5,锁定后出现 T-Spin Double 判定,Lock and get the T-Spin Double callout,固定後に T-Spin Double 判定が出る
 TXT_GUIDE_CH3_ERR_1,最后一步必须是旋转,The final input must be rotation,最後の入力は回転にする
-TXT_GUIDE_CH3_ERR_2,入口太早封住就无法旋入,If the entrance is closed too early T cannot spin in,入口を早く塞ぐとSpinで入れない
+TXT_GUIDE_CH3_ERR_2,入口太早封住就无法旋入,"If the entrance is closed too early, T cannot spin in",入口を早く塞ぐとSpinで入れない
 TXT_GUIDE_CH3_ERR_3,T 槽附近不要堆出多余凸起,Avoid extra bumps around the T-slot,Tスロット周辺に余計な凸を作らない
 TXT_GUIDE_OP_ROT_CCW,逆时针旋转 90°,Rotate CCW 90°,左に90度回転
 TXT_GUIDE_OP_MOVE_WALL,一直向右靠墙壁,Move right against the wall,右の壁まで移動
-TXT_GUIDE_OP_ROT_CW_KICK,顺时针旋转——受墙壁阻挡，中心点向左踢墙,Rotate CW — blocked by wall kicks left,時計回り回転 — 壁で止まり左へ Wall Kick
+TXT_GUIDE_OP_ROT_CW_KICK,顺时针旋转——受墙壁阻挡，中心点向左踢墙,"Rotate CW — blocked by wall, kicks left",時計回り回転 — 壁で止まり左へ Wall Kick
 TXT_GUIDE_OP_ROT_CW_ENTRY,顺时针旋转，调整入口方向,Rotate CW to adjust entry angle,右に回転して入口の向きを調整
 TXT_GUIDE_OP_DROP_SLOT,软降到槽口上方,Soft drop above the slot,穴の上までソフトドロップ
 TXT_GUIDE_OP_ROT_CW_TSPIN,顺时针旋转，T 方块旋入 T 槽,Rotate CW to spin into T-slot,時計回り回転で T ブロックを Tスロットへ入れる
 TXT_GUIDE_OP_MOVE_RIGHT,移动到右侧空位上方,Move over the right gap,右側の空きスペースに移動
-TXT_GUIDE_OP_DROP_CLEAR2,下落到底部，消除 2 行,Drop to bottom clear 2 lines,一番下まで落として2ライン消去
+TXT_GUIDE_OP_DROP_CLEAR2,下落到底部，消除 2 行,"Drop to bottom, clear 2 lines",一番下まで落として2ライン消去
 TXT_GUIDE_BASICS,基础知识,Basics,基礎知識
 TXT_GUIDE_BASICS_DESC,先确认每种消除的收益，再进入具体操作。,Check the value of each clear before practicing execution.,各消去の価値を確認してから、具体的な操作へ進みます。
 TXT_GUIDE_ESTIMATE_PREFIX,预计,Est.,目安
@@ -342,9 +342,9 @@ TXT_GUIDE_LOCKED,锁定,Locked,ロック
 TXT_GUIDE_CLEAR,消除,Clear,消去
 TXT_GUIDE_OP_MOVE_RIGHT_WALL,向右移动直到贴住墙壁,Move right to wall,右の壁まで移動
 TXT_GUIDE_OP_WAIT_WALL,贴墙停顿,Wait at wall,壁で待機
-TXT_GUIDE_OP_ROT_KICK_L,顺时针旋转 90°：踢墙，中心点向左移 1 格,Rotate CW 90: Kick left 1 cell,時計回り90度: Wall Kick で左へ1マス
+TXT_GUIDE_OP_ROT_KICK_L,顺时针旋转 90°：踢墙，中心点向左移 1 格,Rotate CW 90°: Kick left 1 cell,時計回り90度: Wall Kick で左へ1マス
 TXT_GUIDE_OP_OBSERVE_KICK,观察踢墙位移,Observe wall kick,Wall Kick のズレを見る
-TXT_GUIDE_OP_ROT_CCW_AGAIN,再次逆时针旋转 90°,Rotate CCW 90 again,再び左回転90度
+TXT_GUIDE_OP_ROT_CCW_AGAIN,再次逆时针旋转 90°,Rotate CCW 90° again,再び左回転90度
 TXT_GUIDE_OP_MOVE_RIGHT_WALL_AGAIN,右移贴住墙壁,Move right to wall again,再び右の壁まで移動
 TXT_GUIDE_OP_HARD_DROP,下落到底部,Hard drop to bottom,一番下までハードドロップ
 TXT_GUIDE_OP_WAIT_SPIN,等待旋入时机,Wait for spin timing,回転のタイミングを待つ
@@ -384,10 +384,10 @@ TXT_GUIDE_COMBO_TITLE,Combo 额外攻击力,Combo Bonus Damage,Combo 追加攻�
 TXT_GUIDE_COMBO_DESC1,连击次数 → 额外行数：0→0  1→+1  2→+1  3→+2  4→+2  5→+3  6→+3  7→+4  8→+4  9→+4  10+→+5,Combo -> Bonus: 0->0 1->+1 2->+1 3->+2 4->+2 5->+3 6->+3 7->+4 8->+4 9->+4 10+->+5,Combo -> 追加: 0->0 1->+1 2->+1 3->+2 4->+2 5->+3 6->+3 7->+4 8->+4 9->+4 10+->+5
 TXT_GUIDE_COMBO_DESC2,额外攻击力叠加在消除本身的攻击力之上。,Bonus damage is added to the base damage of the clear.,追加攻撃力は基本攻撃力に加算されます。
 TXT_GUIDE_OP_ROT_CW_90,顺时针旋转 90°,Rotate CW 90°,右回転 90°
-TXT_GUIDE_BASIC_VERSUS_TITLE,"对战俄罗斯方块","Versus Tetris","対戦型Tetris"
+TXT_GUIDE_BASIC_VERSUS_TITLE,"对战俄罗斯方块","Versus Tetris","対戦テトリス"
 TXT_GUIDE_BASIC_VERSUS_TAG,"规则","Rules","ルール"
 TXT_GUIDE_BASIC_VERSUS_TIME,"5 分钟","5 mins","5分"
-TXT_GUIDE_BASIC_VERSUS_SUMMARY,"先理解攻击、垃圾行、攻击条与抵消，这是对战判断的基础。","Learn attack, garbage lines, attack bar, and canceling first.","まず攻撃、Garbage Line、Attack Bar、相殺を理解します。これは対戦判断の基礎です。"
+TXT_GUIDE_BASIC_VERSUS_SUMMARY,"先理解攻击、垃圾行、攻击条与抵消，这是对战判断的基础。","Learn attack, garbage lines, attack bar, and canceling first.","まず攻撃・お邪魔ライン・攻撃ゲージ・相殺の仕組みを理解しましょう。これが対戦判断の基礎になります。"
 TXT_GUIDE_BASIC_ATTACK_TITLE,"消除造成的攻击力","Attack From Clears","消去による攻撃力"
 TXT_GUIDE_BASIC_ATTACK_TAG,"数值","Values","数値"
 TXT_GUIDE_BASIC_ATTACK_TIME,"5 分钟","5 mins","5分"
@@ -395,40 +395,40 @@ TXT_GUIDE_BASIC_ATTACK_SUMMARY,"用表格确认 Tetris、T-Spin、B2B、Combo �
 TXT_GUIDE_BASIC_TECH_TITLE,"游戏技巧","Play Techniques","プレイ技術"
 TXT_GUIDE_BASIC_TECH_TAG,"习惯","Habits","習慣"
 TXT_GUIDE_BASIC_TECH_TIME,"8 分钟","8 mins","8分"
-TXT_GUIDE_BASIC_TECH_SUMMARY,"整理新手最先该练的通用思路：堆叠、预览、垃圾与操作效率。","Learn the first habits to practice: stacking, preview, garbage, and input efficiency.","初心者が先に練習すべき考え方として、Stacking、Next Preview、Garbage、操作効率を整理します。"
-TXT_GUIDE_BASIC_REPLAY_TITLE,"Replay 复盘与成长","Replay Review and Growth","Replay 振り返りと成長"
+TXT_GUIDE_BASIC_TECH_SUMMARY,"整理新手最先该练的通用思路：堆叠、预览、垃圾与操作效率。","Learn the first habits to practice: stacking, preview, garbage, and input efficiency.","初心者がまず意識したい基本として、積み方・NEXTの先読み・お邪魔ライン対応・操作効率を整理します。"
+TXT_GUIDE_BASIC_REPLAY_TITLE,"复盘与成长","Replay Review and Growth","リプレイと成長"
 TXT_GUIDE_BASIC_REPLAY_TAG,复盘,Review,振り返り
-TXT_GUIDE_BASIC_REPLAY_TIME,3 分钟,3 min,3分
+TXT_GUIDE_BASIC_REPLAY_TIME,3 分钟,3 mins,3分
 TXT_GUIDE_BASIC_REPLAY_SUMMARY,逐步查看历史对局，结合整局指标、当前步 AI 损失与候选路线找到改进方向。,"Step through past games and compare overall metrics, move loss, and AI routes to find ways to improve.",過去の対局を一手ずつ確認し、全体指標・各手のAI損失・候補ルートから改善点を探します。
 TXT_GUIDE_PATH_VERSUS,"对战机制","Versus Rules","対戦メカニクス"
 TXT_GUIDE_PATH_ATTACK,"攻击力","Attack Power","攻撃力"
 TXT_GUIDE_PATH_TECHNIQUE,"游戏技巧","Techniques","プレイ技術"
-TXT_GUIDE_VERSUS_TITLE,"01 对战俄罗斯方块","01 Versus Tetris","01 対戦型Tetris"
-TXT_GUIDE_VERSUS_BODY_1,"对战的目标不是单纯消行，而是在保证自己不被顶出场地的同时，把攻击转化为对手需要处理的垃圾行。你打出的攻击越高，对手的攻击条压力越大；对手打来的攻击也会先进入你的攻击条，随后变成垃圾行进入棋盘。","Versus Tetris is not only about clearing lines. You stay alive while turning clears into garbage lines the opponent must handle. Higher attack creates more pressure on the opponent attack bar; incoming attack first appears on your own attack bar and later enters the board as garbage.","対戦型Tetris の目的は、単にラインを消すことではありません。自分がTop Outしないようにしながら、消去を相手が処理すべき Garbage Line に変換します。攻撃力が高いほど相手の Attack Bar への圧力は大きくなり、相手からの攻撃もまず自分の Attack Bar に表示された後、Garbage Line として盤面に入ります。"
-TXT_GUIDE_VERSUS_BODY_2,"因此，对战中的每一步都要同时考虑两件事：这一手能不能制造攻击，以及这一手能不能处理即将到来的垃圾。很多时候，先用消行抵消攻击，比继续堆高准备大招更安全。","Each move must answer two questions: can this move create attack, and can it handle incoming garbage? Often, canceling with a clear is safer than continuing to stack for a large attack.","そのため、対戦中の一手では、攻撃を作れるか、近く入ってくる Garbage を処理できるかの二点を同時に考える必要があります。多くの場合、大きな攻撃を準備し続けるより、消去で相殺する方が安全です。"
-TXT_GUIDE_VERSUS_LIST_TITLE,"阅读攻击条时先看三件事","Read the attack bar through three checks","Attack Bar を読む時の三つの確認"
-TXT_GUIDE_VERSUS_LIST_1,"攻击条越高，下一次不消行锁定时越危险。","A higher attack bar means the next lock without a clear is more dangerous.","Attack Bar が高いほど、次にラインを消さずに固定した時の危険度が上がります。"
-TXT_GUIDE_VERSUS_LIST_2,"如果当前地形已经很高，优先考虑清线和抵消垃圾。","If your stack is already high, prioritize clearing and canceling garbage.","現在の地形が高い場合は、ライン消去と Garbage の相殺を優先します。"
-TXT_GUIDE_VERSUS_LIST_3,"如果攻击条压力较低，可以继续准备 Tetris、T-Spin 或 Combo。","If pressure is low, you can keep preparing Tetris, T-Spin, or Combo.","Attack Bar の圧力が低い場合は、Tetris、T-Spin、Combo の準備を続けられます。"
+TXT_GUIDE_VERSUS_TITLE,"01 对战俄罗斯方块","01 Versus Tetris","01 対戦テトリス"
+TXT_GUIDE_VERSUS_BODY_1,"对战的目标不是单纯消行，而是在保证自己不被顶出场地的同时，把攻击转化为对手需要处理的垃圾行。你打出的攻击越高，对手的攻击条压力越大；对手打来的攻击也会先进入你的攻击条，随后变成垃圾行进入棋盘。","Versus Tetris is not only about clearing lines. You stay alive while turning clears into garbage lines the opponent must handle. Higher attack creates more pressure on the opponent attack bar; incoming attack first appears on your own attack bar and later enters the board as garbage.","対戦の目的は、単にラインを消すことではありません。自分が窒息（トップアウト）しないようにしながら、ライン消去を相手へのお邪魔ラインに変えて送ります。攻撃力が高いほど相手の攻撃ゲージへの圧力は大きくなり、相手からの攻撃もまず自分の攻撃ゲージに表示されてから、お邪魔ラインとして盤面にせり上がります。"
+TXT_GUIDE_VERSUS_BODY_2,"因此，对战中的每一步都要同时考虑两件事：这一手能不能制造攻击，以及这一手能不能处理即将到来的垃圾。很多时候，先用消行抵消攻击，比继续堆高准备大招更安全。","Each move must answer two questions: can this move create attack, and can it handle incoming garbage? Often, canceling with a clear is safer than continuing to stack for a large attack.","そのため対戦中の一手では、「攻撃を作れるか」と「迫っているお邪魔ラインを処理できるか」の2点を同時に考える必要があります。多くの場合、無理に大技を準備し続けるより、ライン消去で相殺する方が安全です。"
+TXT_GUIDE_VERSUS_LIST_TITLE,"阅读攻击条时先看三件事","Read the attack bar through three checks","攻撃ゲージを見る時の3つの確認"
+TXT_GUIDE_VERSUS_LIST_1,"攻击条越高，下一次不消行锁定时越危险。","A higher attack bar means the next lock without a clear is more dangerous.","攻撃ゲージが高いほど、次にラインを消さずに固定した時の危険度が上がります。"
+TXT_GUIDE_VERSUS_LIST_2,"如果当前地形已经很高，优先考虑清线和抵消垃圾。","If your stack is already high, prioritize clearing and canceling garbage.","現在の地形が高い場合は、ライン消去とお邪魔ラインの相殺を優先します。"
+TXT_GUIDE_VERSUS_LIST_3,"如果攻击条压力较低，可以继续准备 Tetris、T-Spin 或 Combo。","If pressure is low, you can keep preparing Tetris, T-Spin, or Combo.","攻撃ゲージの圧力が低い場合は、Tetris・T-Spin・Combo の準備を続けられます。"
 TXT_GUIDE_TECH_TITLE,"03 游戏技巧","03 Play Techniques","03 プレイ技術"
 TXT_GUIDE_TECH_BODY,"这些不是固定开局，也不是必须背下来的答案，而是适合现代俄罗斯方块的通用判断方式。新手先掌握这些习惯，再进入具体的 Tetris、Combo 和 T-Spin 教学，会更容易理解为什么要这样摆。","These are not fixed openings or answers to memorize. They are general decision habits for modern Tetris. Learn them first, then Tetris, Combo, and T-Spin practice will make more sense.","これは固定開幕でも暗記すべき答えでもなく、現代的な Tetris に合う汎用的な判断方法です。初心者は先にこれらの習慣を身につけることで、Tetris、Combo、T-Spin の練習でなぜその置き方をするのか理解しやすくなります。"
 TXT_GUIDE_TECH_HIGH_VALUE_TITLE,"多堆高价值消除","Prepare high-value clears","価値の高い消去を準備する"
 TXT_GUIDE_TECH_HIGH_VALUE_1,"不要只看到能消 1 行就立刻清掉。很多时候，保留结构等待 Tetris 或 T-Spin，会带来更高攻击。","Do not clear one line immediately just because you can. Often, keeping the structure for Tetris or T-Spin creates more attack.","1ライン消せるからといってすぐ消す必要はありません。Tetris や T-Spin を待てる構造を残す方が、高い攻撃力につながることがあります。"
 TXT_GUIDE_TECH_HIGH_VALUE_2,"如果地形危险，先清线保命；如果地形稳定，就可以主动准备高价值消除。","If the stack is dangerous, clear to survive. If it is stable, prepare a high-value clear.","地形が危険なら生存のために消去し、安定しているなら価値の高い消去を準備します。"
-TXT_GUIDE_TECH_GARBAGE_TITLE,"留心垃圾与攻击条","Watch garbage and the attack bar","Garbage と Attack Bar を見る"
-TXT_GUIDE_TECH_GARBAGE_1,"对战中存活是第一目标。攻击条明显升高时，先想办法抵消或降低地形。","Survival comes first. When the attack bar rises, cancel it or lower the stack.","対戦では生存が第一です。Attack Bar が大きく上がった時は、まず相殺するか地形を下げます。"
-TXT_GUIDE_TECH_GARBAGE_2,"不要在垃圾即将进入时继续盲目堆高。能安全清线，往往比强行做大攻击更好。","Do not blindly stack when garbage is about to enter. A safe clear is often better than forcing a large attack.","Garbage が入る直前に無理に積み上げないようにします。安全に消せるなら、強引に大きな攻撃を狙うより良い場合が多いです。"
-TXT_GUIDE_TECH_NEXT_TITLE,"阅读 Next 预览","Read the Next queue","Next Preview を読む"
-TXT_GUIDE_TECH_NEXT_1,"本项目会显示 5 个 Next。新手至少先看当前块和下一个块，再逐渐练习用余光看更多。","This project shows 5 Next pieces. Beginners should read the current piece and the next piece first, then gradually use peripheral vision for more.","本プロジェクトでは 5 個の Next を表示します。初心者はまず現在のブロックと次のブロックを見て、少しずつ周辺視野で多くの Next を読む練習をします。"
+TXT_GUIDE_TECH_GARBAGE_TITLE,"留心垃圾与攻击条","Watch garbage and the attack bar","お邪魔ラインと攻撃ゲージに注意する"
+TXT_GUIDE_TECH_GARBAGE_1,"对战中存活是第一目标。攻击条明显升高时，先想办法抵消或降低地形。","Survival comes first. When the attack bar rises, cancel it or lower the stack.","対戦では生存が第一です。攻撃ゲージが大きく上がった時は、まず相殺するか地形を下げましょう。"
+TXT_GUIDE_TECH_GARBAGE_2,"不要在垃圾即将进入时继续盲目堆高。能安全清线，往往比强行做大攻击更好。","Do not blindly stack when garbage is about to enter. A safe clear is often better than forcing a large attack.","お邪魔ラインが入る直前に無理に積み上げないようにします。安全に消せるなら、強引に大きな攻撃を狙うより良い場合が多いです。"
+TXT_GUIDE_TECH_NEXT_TITLE,"阅读 NEXT 预览","Read the Next queue","NEXT の先読みをする"
+TXT_GUIDE_TECH_NEXT_1,"游戏中会显示 5 个 NEXT 预览。新手至少先看当前块和下一个块，再逐渐练习用余光看更多。","The game shows 5 Next pieces. Beginners should read the current piece and the next piece first, then gradually use peripheral vision for more.","このゲームでは 5 個の NEXT が表示されます。初心者はまず現在のミノと次のミノを見て、少しずつ周辺視野で先まで読む練習をしましょう。"
 TXT_GUIDE_TECH_NEXT_2,"看到后续有 I、T、S/Z 时，可以提前决定井、T 槽或表面形状，减少临时补救。","When I, T, or S/Z are coming, decide the well, T-slot, or surface shape early to reduce emergency fixes.","後続に I、T、S/Z が見えたら、井戸、Tスロット、表面形状を早めに決めることで、直前の補修を減らせます。"
-TXT_GUIDE_TECH_STACK_TITLE,"保持可继续操作的堆叠","Keep the stack playable","操作を続けやすいStackを保つ"
-TXT_GUIDE_TECH_STACK_1,"平整的地形更容易处理垃圾，但过于平坦也会让 S/Z 这类方块难摆。","A flat stack handles garbage more easily, but a stack that is too flat can make S/Z hard to place.","平らな地形は Garbage を処理しやすい一方で、平らすぎると S/Z が置きにくくなります。"
-TXT_GUIDE_TECH_STACK_2,"好的堆叠不是完全平，而是保留能接住下一批方块的形状。","A good stack is not perfectly flat. It keeps shapes that can accept upcoming pieces.","良いStackは完全に平らな形ではなく、次のブロックを受けられる形を残しています。"
-TXT_GUIDE_TECH_SOFT_DROP_TITLE,"减少不必要的软降","Reduce unnecessary soft drops","不要なSoft Dropを減らす"
-TXT_GUIDE_TECH_SOFT_DROP_1,"硬降更快，软降会增加操作时间和按键数。","Hard drop is faster. Soft drop increases time and inputs.","Hard Drop の方が速く、Soft Drop は操作時間と入力数を増やします。"
-TXT_GUIDE_TECH_SOFT_DROP_2,"T-Spin 等技巧确实需要软降，但普通堆叠时应尽量减少长距离软降。","T-Spin and similar techniques sometimes need soft drop, but normal stacking should avoid long soft drops when possible.","T-Spin などでは Soft Drop が必要になることがありますが、通常のStackingでは長距離の Soft Drop をできるだけ減らします。"
-TXT_GUIDE_REPLAY_PLACEHOLDER_TITLE,"04 Replay 复盘与成长","04 Replay Review and Growth","04 Replay 振り返りと成長"
-TXT_GUIDE_REPLAY_PLACEHOLDER_BODY,1. 从大厅进入复盘系统，选择一场历史对局。使用滑块、前后步按钮或时间线定位每一手，观察落点、消行、攻击和堆叠变化。\n\n2. 左侧显示整局指标及当前步的 AI 损失。结合当时的盘面理解分数；N/A 表示该步没有有效评分，不代表最佳落点。\n\n3. 点击 ? 查看 AI 候选路线，对照自己的落点与后续空间。候选路线仅供参考：先找一个能解释清楚的改进点，再回到游戏中练习。,"1. Open Replay from the lobby and select a past game. Use the slider, previous/next buttons, or timeline to inspect each placement and its effect on line clears, attacks, and the stack.\n\n2. The left panel shows overall metrics and AI loss for the current move. Read each score in the context of the board. N/A means the move has no valid score; it does not mean the placement was best.\n\n3. Click ? to inspect AI candidate routes and compare their placements and resulting space with yours. Treat these routes as suggestions. Pick one improvement you can explain, then practice it in a game.",1. ロビーからリプレイを開き、過去の対局を選びます。スライダー、前後の手に進むボタン、タイムラインで各手を確認し、配置・ライン消去・攻撃・積み上がりの変化を見ます。\n\n2. 左側には対局全体の指標と現在の手のAI損失が表示されます。盤面の状況と合わせて読み取りましょう。N/Aは有効な評価がないことを示し、最善の配置という意味ではありません。\n\n3. ?を押すとAIの候補ルートを確認できます。自分の配置や次の手のための空間と比べましょう。候補は参考情報です。理由を説明できる改善点を一つ選び、実戦で試してください。
+TXT_GUIDE_TECH_STACK_TITLE,"保持可继续操作的堆叠","Keep the stack playable","操作を続けやすい積み方を保つ"
+TXT_GUIDE_TECH_STACK_1,"平整的地形更容易处理垃圾，但过于平坦也会让 S/Z 这类方块难摆。","A flat stack handles garbage more easily, but a stack that is too flat can make S/Z hard to place.","平らな地形はお邪魔ラインを処理しやすい一方で、平らすぎると S/Z ミノが置きにくくなります。"
+TXT_GUIDE_TECH_STACK_2,"好的堆叠不是完全平，而是保留能接住下一批方块的形状。","A good stack is not perfectly flat. It keeps shapes that can accept upcoming pieces.","良い積み方は完全に平らな形ではなく、次のミノを受け入れられる形を残しています。"
+TXT_GUIDE_TECH_SOFT_DROP_TITLE,"减少不必要的软降","Reduce unnecessary soft drops","不要なソフトドロップを減らす"
+TXT_GUIDE_TECH_SOFT_DROP_1,"硬降更快，软降会增加操作时间和按键数。","Hard drop is faster. Soft drop increases time and inputs.","ハードドロップの方が速く、ソフトドロップは操作時間とキー入力数を増やします。"
+TXT_GUIDE_TECH_SOFT_DROP_2,"T-Spin 等技巧确实需要软降，但普通堆叠时应尽量减少长距离软降。","T-Spin and similar techniques sometimes need soft drop, but normal stacking should avoid long soft drops when possible.","T-Spin などではソフトドロップが必要になることがありますが、通常の積み込みでは長距離のソフトドロップをできるだけ減らしましょう。"
+TXT_GUIDE_REPLAY_PLACEHOLDER_TITLE,"04 复盘与成长","04 Replay Review and Growth","04 リプレイと成長"
+TXT_GUIDE_REPLAY_PLACEHOLDER_BODY,1. 从大厅进入复盘系统，选择一场历史对局。使用底部进度条、前后步按钮或右侧时间线定位每一手，观察落点、消行、攻击和堆叠变化。\n\n2. 左侧显示整局指标及当前步的 AI 损失。结合当时的盘面理解分数；「暂无」表示该步没有有效评分，不代表最佳落点。\n\n3. 点击棋盘上的「?」或阿咬面板中的「看看参考走法」查看 AI 候选路线，对照自己的落点与后续空间。候选路线仅供参考：先找一个能解释清楚的改进点，再回到游戏中练习。,"1. Open Replay from the lobby and select a past game. Use the playback bar, step buttons, or timeline to inspect each placement and its effect on line clears, attacks, and the stack.\n\n2. The left panel shows overall metrics and AI loss for the current move. Read each score in the context of the board. N/A means the move has no valid score; it does not mean the placement was best.\n\n3. Click ? on the board or “Compare suggested move” to inspect AI candidate routes and compare their placements and resulting space with yours. Treat these routes as suggestions. Pick one improvement you can explain, then practice it in a game.",1. ロビーからリプレイを開き、過去の対局を選びます。下部のシークバー、前後の手ボタン、またはタイムラインで各手を確認し、配置・ライン消去・攻撃・積み上がりの変化を見ます。\n\n2. 左側には対局全体の指標と現在の手のAI損失が表示されます。盤面の状況と合わせて読み取りましょう。「該当なし」は有効な評価がないことを示し、最善の配置という意味ではありません。\n\n3. 盤面の「?」または「参考の置き方を見る」を押すとAIの候補ルートを確認できます。自分の配置や次の手のための空間と比べましょう。候補は参考情報です。理由を説明できる改善点を一つ選び、実戦で試してください。
 TXT_HANDLING,操作手感,HANDLING,ハンドリング
 TXT_HANDLING_HINT,与 TETR.IO 相同：DAS 自动移动延迟 · ARR 移动间隔 · SDF 软降倍率 · DCD 旋转后 DAS 截断（单位：帧）,Same as TETR.IO: DAS auto-shift delay · ARR repeat rate · SDF soft drop factor · DCD DAS cut delay (in frames),TETR.IO と同じ：DAS 自動移動遅延 · ARR 移動間隔 · SDF ソフトドロップ倍率 · DCD 回転後の DAS カット（フレーム）
 TXT_STORAGE_PAUSED,部分记录保存已暂停，游戏可以继续。旧记录已保留。,Some recording has paused. You can keep playing. Existing records are retained.,一部の記録保存を停止しました。ゲームは続行できます。既存の記録は保持されます。
@@ -483,7 +483,61 @@ TXT_AYAO_ADVICE_LOWER_STACK,先找能消行降高度的位置，给出生区留�
 TXT_AYAO_ADVICE_AVOID_COVERING,试着让方块底部贴合地形，放下前看看有没有封住空格。,Match the bottom of the piece to the surface; check for gaps before locking.,ミノの底を地形に合わせて、固定前に空間をふさいでいないか見よう。
 TXT_AYAO_ADVICE_UNCOVER,优先消掉空洞上方的行，逐步把它们露出来。,Work on clearing the rows above those gaps to uncover them.,穴より上のラインを消して、少しずつ穴を露出させよう。
 TXT_AYAO_ADVICE_LOOK_AHEAD,落下前多看一块 NEXT，给下一块留个合适的位置。,Check one piece ahead in NEXT and leave it a useful place to land.,固定前にNEXTを1個先まで見て、置きやすい場所を残そう。
-TXT_AYAO_ADVICE_KEEP_B2B,背靠背已经接上；留意下一次四消或旋转消行的机会。,Back-to-back is active; look for another Tetris or spin clear.,Back-to-Backが続いているよ。次のテトリスやスピン消去を探そう。
+TXT_AYAO_ADVICE_KEEP_B2B,B2B（背靠背）已经接上；留意下一次四消或旋转消行的机会。,Back-to-back is active; look for another Tetris or spin clear.,B2B（Back-to-Back）が続いているよ。次のテトリスやスピン消去を探そう。
 TXT_AYAO_ADVICE_OPEN_PLAN,点「看看参考走法」，对比两种落点留下的地形。,Use “Compare suggested move” to compare the surface left by each placement.,「参考の置き方を見る」で、置いた後の地形を比べよう。
 TXT_AYAO_ADVICE_SMOOTH_SURFACE,试着填低处，避免继续抬高已经凸出的列。,Try filling the low spots without making the tall columns taller.,低い場所を埋めて、高い列をさらに伸ばさないようにしてみよう。
 TXT_AYAO_AFTER_CLEAR,消行后局面,After clearing,ライン消去後
+TXT_TETRIS33_ROOM_NAME_TEMPLATE,%s 的 Tetris 33,%s's Tetris 33,%s の Tetris 33
+TXT_CONNECTION_CLOSED_HANDSHAKE,连接被拒绝或握手前断开,Connection closed before handshake,ハンドシェイク前に切断されました
+TXT_UNKNOWN_ERROR,未知错误,Unknown error,不明なエラー
+TXT_INVALID_SERVER_MESSAGE,服务器消息无效或过大,Invalid or oversized server message,サーバーメッセージが無効または大きすぎます
+TXT_ERR_SERVER_CREATE_TOO_FAST,创建房间过于频繁，请稍候重试。,Creating rooms too quickly. Please wait a moment.,ルーム作成が速すぎます。少し待ってから再試行してください。
+TXT_ERR_SERVER_ROOM_LIMIT,服务器房间数量已达上限。,Server room limit reached.,サーバーのルーム数が上限に達しています。
+TXT_ERR_SERVER_ROOM_ID_UNAVAILABLE,房间编号冲突，请重试。,Room ID unavailable. Please retry.,ルームIDを使用できません。再試行してください。
+TXT_ERR_SERVER_LOGIN_REQUIRED,请先完成登录。,Please log in first.,先にログインしてください。
+TXT_ERR_SERVER_ROOM_NOT_FOUND,未找到该房间，可能已解散。,Room not found. It may have been closed.,ルームが見つかりません。すでに解散された可能性があります。
+TXT_ERR_SERVER_ROOM_NOT_WAITING,该房间对局已开始，无法加入。,Match already in progress; cannot join.,対局がすでに始まっているため参加できません。
+TXT_ERR_SERVER_ROOM_FULL,该房间人数已满。,Room is full.,ルームが満員です。
+TXT_ERR_SERVER_INVALID_ROOM_STATE,当前房间状态无法执行该操作。,Action unavailable in the current room state.,現在のルーム状態ではこの操作を行えません。
+TXT_ERR_SERVER_ONLY_OWNER_START,只有房主可以开始游戏。,Only the host can start the match.,ゲームを開始できるのはホストのみです。
+TXT_ERR_SERVER_NOT_ENOUGH_PLAYERS,房间人数不足，暂时无法开始。,Not enough players to start yet.,開始に必要な人数に達していません。
+TXT_ERR_SERVER_ONLY_OWNER_CLOSE,只有房主可以解散房间。,Only the host can close the room.,ルームを解散できるのはホストのみです。
+TXT_ERR_SERVER_INVALID_MATCH_STATE,对局状态已变更，操作未生效。,Match state changed; action ignored.,対局状態が変化したため操作は無効になりました。
+TXT_ERR_SERVER_INVALID_TARGET,攻击目标已失效。,Target is no longer valid.,攻撃対象が無効です。
+TXT_ERR_SERVER_GENERIC,服务器返回错误，请重试。,Server error. Please retry.,サーバーエラーが発生しました。再試行してください。
+TXT_ESC_CANCEL,按 ESC 取消,Esc: cancel,ESC: キャンセル
+TXT_REPLAY_AI_BEST,最佳,AI BEST,最善手
+TXT_REPLAY_BEST,最佳,BEST,最善
+TXT_REPLAY_COMPLEXITY_SHORT,复杂度,Complexity,複雑度
+TXT_REPLAY_FIRST_STEP,跳到第一步,First step,最初の手へ
+TXT_REPLAY_PREV_STEP,上一步,Previous step,前の手へ
+TXT_REPLAY_NEXT_STEP,下一步,Next step,次の手へ
+TXT_REPLAY_LAST_STEP,跳到最后一步,Last step,最後の手へ
+TXT_REPLAY_PLAN_NEXT,向后推演一步,Next suggested step,次の候補手へ
+TXT_REPLAY_PLAN_PREV,回退推演一步,Previous suggested step,前の候補手へ
+TXT_REPLAY_CLEAR_SINGLE,单消,Single,シングル
+TXT_REPLAY_CLEAR_DOUBLE,双消,Double,ダブル
+TXT_REPLAY_CLEAR_TRIPLE,三消,Triple,トリプル
+TXT_REPLAY_CLEAR_TETRIS,四消,Tetris,テトリス
+TXT_ERR_SETTINGS_READ,无法读取设置文件，已保留原文件（%s）,"Settings could not be read; the existing file was retained (%s)",設定ファイルを読み込めませんでした。既存のファイルを保持しました（%s）
+TXT_ERR_SETTINGS_SAVE,无法保存设置（%s）,Settings could not be saved (%s),設定を保存できませんでした（%s）
+TXT_ERR_REPLAY_PIECE_LIMIT,"本局复盘记录已达 10,000 块上限。已有快照已保留，对局与统计将继续。","Replay recording reached 10,000 pieces. Existing snapshots are retained; gameplay and totals continue.","リプレイ記録が上限の 10,000 手に達しました。既存のスナップショットは保持され、プレイと統計は継続します。"
+TXT_ERR_SAVE_DIR,无法创建存档目录：%s（%s）,Cannot create save directory: %s (%s),セーブフォルダを作成できません：%s（%s）
+TXT_ERR_SESSION_ID,对局标识无效，记录已暂存在内存中。,Invalid session identifier; save was retained in memory.,対局IDが無効なため、記録をメモリ上に保持しました。
+TXT_ERR_SESSION_EXISTS,已存在同编号对局记录，原文件已保留：%s,An existing session with this identifier was retained: %s,同じIDの対局記録がすでに存在するため、元ファイルを保持しました：%s
+TXT_ERR_UNSAVED_SESSIONS_LIMIT,内存中已暂存两局未写入的记录；在保存成功前暂停记录新对局，正常游玩不受影响。,Two unsaved sessions are retained in memory. Recording new sessions is suspended until saving succeeds; gameplay remains available.,未保存の対局記録がメモリ上に2件あります。保存が完了するまで新規記録を一時停止しますが、プレイは続行できます。
+TXT_ERR_STATS_DAMAGED,统计文件已损坏，原文件与备份已保留。,Statistics are damaged; the existing file and backups were retained.,統計データが破損しているため、既存ファイルとバックアップを保持しました。
+TXT_ERR_STATS_INVALID,统计文件包含无效字段，原文件与备份已保留。,Statistics contain invalid fields; the existing file and backups were retained.,統計データに無効な項目が含まれているため、既存ファイルとバックアップを保持しました。
+TXT_ERR_SESSION_INVALID,对局记录文件格式无效，原文件已保留。,Session file contains invalid fields; the original file was retained.,対局記録ファイルの形式が無効なため、元ファイルを保持しました。
+TXT_ERR_STORAGE_BUDGET_FULL,存档目录空间配额（20 GB）已满，已有数据已保留。,"The 20,000,000,000-byte userdata directory budget is full; existing data was retained.",セーブフォルダの容量上限（20 GB）に達したため、既存データを保持しました。
+TXT_ERR_SESSION_BUDGET_FULL,单局记录空间配额（1 GB）已满（%s），已有数据已保留。,"The 1,000,000,000-byte session budget is full for %s; existing data was retained.",単一対局の容量上限（1 GB）に達したため（%s）、既存データを保持しました。
+TXT_ERR_STORAGE_BUSY,存档正被另一游戏进程占用，或存在未释放的写入锁，待保存数据已保留。,"Storage is busy in another game process, or an interrupted write lock requires recovery. Pending saves were retained.",別のゲームプロセスがセーブデータを使用中か、書き込みロックが残っています。保留中のデータは保持されました。
+TXT_ERR_STORAGE_IO,数据读写失败，已有数据已保留。,Storage read/write failed; existing data was retained.,データの読み書きに失敗しました。既存データは保持されました。
+TXT_ERR_ANALYZER_WINDOWS_ONLY,当前平台暂不支持内置 Windows 复盘分析器。,Replay AI analysis requires the bundled Windows replay analyzer.,この環境では同梱の Windows 用リプレイ解析器を利用できません。
+TXT_ERR_ANALYZER_MISSING,复盘分析器缺失或超出体积限制。,The bounded replay analyzer is missing or exceeds its size limit.,リプレイ解析器が見つからないか、サイズ制限を超えています。
+TXT_ERR_ANALYZER_PROTOCOL,复盘分析器协议版本不匹配，无法启用分析。,Replay analysis is unavailable: analyzer storage protocol mismatch.,リプレイ解析器のプロトコルバージョンが一致しないため利用できません。
+TXT_ERR_ANALYZER_START_FAILED,无法启动复盘分析器进程。,Failed to start the replay analyzer.,リプレイ解析器を起動できませんでした。
+TXT_ERR_ANALYZER_TIMEOUT,复盘分析超过 120 秒限时，已保留原始回放。,Analysis exceeded the 120-second time limit. The original replay was retained.,解析が 120 秒の制限時間を超えたため中断しました。元のリプレイは保持されています。
+TXT_ERR_ANALYZER_NO_RESULT,复盘分析未生成有效结果，已保留原始回放。,Analyzer stopped without a valid result; the original replay was retained.,有効な解析結果が得られませんでした。元のリプレイは保持されています。
+TXT_ERR_ANALYZER_CANCEL_PENDING,正在等待复盘分析进程结束，输出预留空间已保留。,Analysis cancellation is still completing; its output reservation was retained.,解析プロセスの終了を待っています。出力予約領域は保持されました。
+TXT_ERR_ANALYZER_FAILED,复盘 AI 分析失败：%s,Replay AI analysis failed: %s,リプレイAI解析に失敗しました：%s

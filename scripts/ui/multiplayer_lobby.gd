@@ -1,6 +1,24 @@
 extends Control
 
 const ROOM_ROW_SCENE := preload("res://scenes/ui/room_row.tscn")
+const SERVER_ERROR_KEYS := {
+	"already_in_room": "TXT_ALREADY_IN_ROOM",
+	"create_room_too_fast": "TXT_ERR_SERVER_CREATE_TOO_FAST",
+	"room_limit": "TXT_ERR_SERVER_ROOM_LIMIT",
+	"room_id_unavailable": "TXT_ERR_SERVER_ROOM_ID_UNAVAILABLE",
+	"login_required": "TXT_ERR_SERVER_LOGIN_REQUIRED",
+	"room_not_found": "TXT_ERR_SERVER_ROOM_NOT_FOUND",
+	"room_not_waiting": "TXT_ERR_SERVER_ROOM_NOT_WAITING",
+	"room_full": "TXT_ERR_SERVER_ROOM_FULL",
+	"invalid_room_state": "TXT_ERR_SERVER_INVALID_ROOM_STATE",
+	"only_owner_can_start": "TXT_ERR_SERVER_ONLY_OWNER_START",
+	"not_enough_players": "TXT_ERR_SERVER_NOT_ENOUGH_PLAYERS",
+	"only_owner_can_close": "TXT_ERR_SERVER_ONLY_OWNER_CLOSE",
+	"invalid_match_state": "TXT_ERR_SERVER_INVALID_MATCH_STATE",
+	"invalid_target": "TXT_ERR_SERVER_INVALID_TARGET",
+	"invalid_server_message": "TXT_INVALID_SERVER_MESSAGE",
+	"invalid_message": "TXT_INVALID_SERVER_MESSAGE",
+}
 
 enum LobbyState {
 	IDLE,
@@ -161,7 +179,7 @@ func _on_create_pressed() -> void:
 func _on_create_tetris33_pressed() -> void:
 	if _lobby_state != LobbyState.IDLE:
 		return
-	var room_name := "%s's tetris33" % NetworkManager.player_name
+	var room_name := _trf("TXT_TETRIS33_ROOM_NAME_TEMPLATE", [NetworkManager.player_name])
 	_my_room_mode = "tetris33"
 	_is_room_owner = true
 	_is_tetris33_owner = true
@@ -254,7 +272,7 @@ func _update_room_row(row: HBoxContainer, room: Dictionary) -> void:
 func _format_room_text(room: Dictionary) -> String:
 	var mode: String = str(room.get("mode", "versus"))
 	var max_players: int = int(room.get("maxPlayers", 2))
-	var mode_label: String = "tetris33" if mode == "tetris33" else "1v1"
+	var mode_label: String = "Tetris 33" if mode == "tetris33" else "1v1"
 	return "%s  [%s]  %d/%d  %s" % [
 		str(room.get("name", "Room")),
 		str(room.get("id", "")),
@@ -326,11 +344,7 @@ func _on_server_error(message: String, _payload: Dictionary) -> void:
 		if _lobby_state == LobbyState.IDLE and _info_key == "TXT_LOBBY_FETCHING_ROOMS":
 			_show_room_count()
 		return
-	if message == "already_in_room":
-		_set_info_key("TXT_ALREADY_IN_ROOM")
-	else:
-		if lbl_info:
-			lbl_info.text = message
+	_set_info_key(str(SERVER_ERROR_KEYS.get(message, "TXT_ERR_SERVER_GENERIC")))
 	if _lobby_state == LobbyState.CREATING_ROOM or _lobby_state == LobbyState.JOINING_ROOM:
 		_reset_room_state()
 	elif _my_room_id != "":

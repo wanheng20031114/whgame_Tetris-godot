@@ -31,4 +31,4 @@ autowrap_mode = 3
 
 [node name="Dismiss" type="Button" parent="Warning/Margin/Rows"]
 layout_mode = 2
-text = "OK"
+text = "TXT_OK"

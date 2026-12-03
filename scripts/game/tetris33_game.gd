@@ -143,7 +143,7 @@ func _notification(what: int) -> void:
 
 
 func _refresh_ui_texts() -> void:
-	btn_restart.text = tr("TXT_WAITING_CONNECT") if _rematch_requested else tr("TXT_REMATCH" if _is_network_match() else "TXT_RESTART")
+	btn_restart.text = tr("TXT_REMATCH_WAITING") if _rematch_requested else tr("TXT_REMATCH" if _is_network_match() else "TXT_RESTART")
 	btn_lobby.text = tr("TXT_RETURN_LOBBY")
 	label_hold.text = tr("TXT_HOLD")
 	label_next.text = tr("TXT_NEXT")
@@ -976,7 +976,7 @@ func _refresh_match_labels() -> void:
 		elif _local_eliminated:
 			label_status.text = tr("TXT_TETRIS33_SPECTATING")
 		else:
-			label_status.text = "TETRIS33"
+			label_status.text = "TETRIS 33"
 
 
 func _on_network_sample_received(payload: Dictionary) -> void:
@@ -1056,7 +1056,7 @@ func _on_rematch_pressed() -> void:
 	_rematch_requested = true
 	if btn_restart:
 		btn_restart.disabled = true
-		btn_restart.text = tr("TXT_WAITING_CONNECT")
+		btn_restart.text = tr("TXT_REMATCH_WAITING")
 	NetworkManager.request_rematch()
 
 

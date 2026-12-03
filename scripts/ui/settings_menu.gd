@@ -339,6 +339,8 @@ func _update_texts() -> void:
 		lang_lbl.text = tr("TXT_LANGUAGE")
 	if theme_lbl:
 		theme_lbl.text = tr("TXT_THEME")
+	if theme_switch:
+		theme_switch.tooltip_text = tr("TXT_THEME")
 	if resolution_lbl:
 		var localized_resolution := tr("TXT_RESOLUTION")
 		resolution_lbl.text = localized_resolution if localized_resolution != "TXT_RESOLUTION" else "RESOLUTION"
@@ -384,12 +386,12 @@ func _on_language_selected(idx: int) -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(_get_settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	config.set_value(SECTION_SETTINGS, "locale", loc)
 	var storage_save_error := config.save(_get_settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 ## 切换分辨率逻辑
 func _on_resolution_selected(idx: int) -> void:
@@ -528,12 +530,12 @@ func _save_master_volume_percent(percent: float) -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(_get_settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	config.set_value(SECTION_AUDIO, "master_volume", clampf(percent, 0.0, 100.0))
 	var storage_save_error := config.save(_get_settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 func _apply_master_volume_percent(percent: float) -> void:
 	var clamped := clampf(percent, 0.0, 100.0)
@@ -589,24 +591,24 @@ func _save_selected_resolution(idx: int) -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(_get_settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	var option := RESOLUTION_OPTIONS[idx]
 	config.set_value(SECTION_RESOLUTION, "id", str(option.get("id", DEFAULT_RESOLUTION_ID)))
 	var storage_save_error := config.save(_get_settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 func _save_setting(section: String, key: String, value: Variant) -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(_get_settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	config.set_value(section, key, value)
 	var storage_save_error := config.save(_get_settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 ## 当全屏模式打开时，禁用分辨率选择
 func _update_resolution_interactability() -> void:
@@ -679,7 +681,7 @@ func _save_bindings() -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(_get_settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 
 	for action in ACTIONS:
@@ -690,7 +692,7 @@ func _save_bindings() -> void:
 
 	var storage_save_error := config.save(_get_settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 ## 点击特定绑定槽位：开始按键捕获模式
 func _on_bind_slot_pressed(action: String, slot_idx: int) -> void:

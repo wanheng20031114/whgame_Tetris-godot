@@ -75,7 +75,13 @@ func _trf(key: String, args: Array = []) -> String:
 	var translated := tr(key)
 	if args.is_empty():
 		return translated
-	return translated % args
+	var resolved_args: Array = []
+	for arg in args:
+		if arg is String and (arg as String).begins_with("TXT_"):
+			resolved_args.append(tr(arg as String))
+		else:
+			resolved_args.append(arg)
+	return translated % resolved_args
 
 func _set_status_key(key: String, args: Array = [], is_error: bool = false) -> void:
 	_status_key = key
@@ -170,7 +176,7 @@ func _on_connection_failed(reason: String) -> void:
 	_set_connection_fields_enabled(true)
 	var fail_reason := reason.strip_edges()
 	if fail_reason.is_empty():
-		fail_reason = "unknown error"
+		fail_reason = "TXT_UNKNOWN_ERROR"
 	_set_status_key("TXT_CONNECTION_FAILED_REASON", [fail_reason], true)
 
 func _on_login_success(_id: String) -> void:

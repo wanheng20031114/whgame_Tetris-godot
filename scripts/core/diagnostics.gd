@@ -8,11 +8,20 @@ var _last_problem := ""
 var _quitting := false
 @onready var _warning: PanelContainer = $Warning
 @onready var _message: Label = $Warning/Margin/Rows/Message
+@onready var _dismiss: Button = $Warning/Margin/Rows/Dismiss
 
 func _ready() -> void:
 	_logger = PrototypeLogger.new()
 	OS.add_logger(_logger)
-	$Warning/Margin/Rows/Dismiss.pressed.connect(_warning.hide)
+	_dismiss.pressed.connect(_warning.hide)
+	_dismiss.text = tr("TXT_OK")
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_dismiss.text = tr("TXT_OK")
+		if _warning.visible:
+			_last_problem = StorageBudget.last_error()
+			_render_warning(_last_problem)
 
 func _process(delta: float) -> void:
 	if _logger.has_fatal_error() and not _quitting:
@@ -36,8 +45,12 @@ func _process(delta: float) -> void:
 
 func notify_storage_problem(message: String) -> void:
 	_last_problem = message
-	_message.text = tr("TXT_STORAGE_PAUSED") + "\n" + message.left(360)
+	_render_warning(message)
 	_warning.show()
+
+func _render_warning(message: String) -> void:
+	var heading_key := "TXT_AI_ANALYSIS_FAILED" if StorageBudget.last_error_key().begins_with("TXT_ERR_ANALYZER_") else "TXT_STORAGE_PAUSED"
+	_message.text = tr(heading_key) + "\n" + message.left(360)
 
 func _exit_tree() -> void:
 	if _logger != null:

@@ -10,16 +10,16 @@ static func ensure_analyzer_available() -> String:
 	if not _verified_path.is_empty():
 		return _verified_path
 	if OS.get_name() != "Windows":
-		StorageBudget.report_error("This prototype requires the bundled Windows replay analyzer.")
+		StorageBudget.report_error("TXT_ERR_ANALYZER_WINDOWS_ONLY")
 		return ""
 	var source := FileAccess.open(WINDOWS_ANALYZER_RESOURCE, FileAccess.READ)
 	if source == null or source.get_length() > MAX_ANALYZER_BYTES:
-		StorageBudget.report_error("The bounded replay analyzer is missing or exceeds its size limit.")
+		StorageBudget.report_error("TXT_ERR_ANALYZER_MISSING")
 		return ""
 	var bytes := source.get_buffer(MAX_ANALYZER_BYTES + 1)
 	source.close()
 	if bytes.size() > MAX_ANALYZER_BYTES:
-		StorageBudget.report_error("The replay analyzer grew beyond its size limit.")
+		StorageBudget.report_error("TXT_ERR_ANALYZER_MISSING")
 		return ""
 	var target := StorageBudget.data_root().path_join("bin/analyze_session-v1.exe")
 	var matches := false
@@ -31,7 +31,7 @@ static func ensure_analyzer_available() -> String:
 			return ""
 	# An old executable receives one option only, so its usage path exits.
 	if not _probe_protocol(target):
-		StorageBudget.report_error("Replay analysis is unavailable: rebuild the bundled analyzer with storage protocol V1. An older unbounded binary will not be used.")
+		StorageBudget.report_error("TXT_ERR_ANALYZER_PROTOCOL")
 		return ""
 	_verified_path = target
 	return target

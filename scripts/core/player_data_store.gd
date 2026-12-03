@@ -88,7 +88,7 @@ static func _ensure_dir(dir_path: String) -> void:
 	if not DirAccess.dir_exists_absolute(dir_path):
 		var err: Error = DirAccess.make_dir_recursive_absolute(dir_path)
 		if err != OK:
-			StorageBudget.report_error("Cannot create save directory: %s (%s)" % [dir_path, error_string(err)])
+			StorageBudget.report_error("TXT_ERR_SAVE_DIR", [dir_path, error_string(err)])
 
 
 # ==========================================
@@ -110,7 +110,7 @@ static func save_session(session_data: Dictionary) -> Error:
 	var session_id: String = str(session_data.get("session_id", "unknown"))
 	var safe_id: String = session_id.replace(":", "-")
 	if safe_id.validate_filename() != safe_id:
-		StorageBudget.report_error("Invalid session identifier; save was retained in memory.")
+		StorageBudget.report_error("TXT_ERR_SESSION_ID")
 		return ERR_INVALID_PARAMETER
 	var file_path: String = sessions_dir.path_join("session_%s.json" % safe_id)
 	var pretty_json: String = JSON.stringify(session_data, "\t")
@@ -119,13 +119,13 @@ static func save_session(session_data: Dictionary) -> Error:
 		var previous := StorageBudget.read_bounded(file_path, MAX_SESSION_BYTES)
 		if previous.error == OK and previous.data == bytes:
 			return OK # Retry after a statistics failure; never count twice.
-		StorageBudget.report_error("An existing session with this identifier was retained: " + file_path)
+		StorageBudget.report_error("TXT_ERR_SESSION_EXISTS", [file_path])
 		return ERR_ALREADY_EXISTS
 	return StorageBudget.write_atomic(file_path, bytes, MAX_SESSION_BYTES, false)
 
 static func can_start_session() -> bool:
 	if _pending_saves.size() >= MAX_PENDING_SESSIONS:
-		StorageBudget.report_error("Two unsaved sessions are retained in memory. Recording new sessions is suspended until saving succeeds; gameplay remains available.")
+		StorageBudget.report_error("TXT_ERR_UNSAVED_SESSIONS_LIMIT")
 		return false
 	return true
 
@@ -178,10 +178,10 @@ static func load_stats() -> Dictionary:
 
 	var json := JSON.new()
 	if json.parse(content) != OK:
-		StorageBudget.report_error("Statistics are damaged; the existing file and backups were retained.")
+		StorageBudget.report_error("TXT_ERR_STATS_DAMAGED")
 		return _default_stats()
 	if not _valid_stats(json.data):
-		StorageBudget.report_error("Statistics contain invalid fields; the existing file and backups were retained.")
+		StorageBudget.report_error("TXT_ERR_STATS_INVALID")
 		return _default_stats()
 
 	var stats: Dictionary = json.data

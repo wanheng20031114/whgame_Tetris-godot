@@ -163,12 +163,12 @@ func _save_style_id() -> void:
 	var config := ConfigFile.new()
 	var storage_load_error := config.load(path)
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	config.set_value(SETTINGS_SECTION, SETTINGS_KEY, _current_style_id)
 	var storage_save_error := config.save(path)
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 
 func _get_settings_path() -> String:

@@ -244,6 +244,8 @@ func _build_shell_styles() -> void:
 func _apply_shell_texts() -> void:
 	var back := %BackButton as Button
 	back.text = tr("TXT_GUIDE_BACK")
+	back.tooltip_text = tr("TXT_GUIDE_BACK")
+	(get_node("Page/Header/Margin/Row/TitleBox/Title") as Label).text = tr("TXT_GUIDE_OVERVIEW_TITLE")
 	overview_button.text = tr("TXT_GUIDE_OVERVIEW_NAV")
 	(get_node("Page/Header/Margin/Row/Tabs/ReadTab") as Label).text = "  1  %s  " % tr("TXT_GUIDE_READ")
 	(get_node("Page/Header/Margin/Row/Tabs/DemoTab") as Label).text = "  2  %s  " % tr("TXT_GUIDE_DEMO")
@@ -338,7 +340,7 @@ func _show_overview() -> void:
 	_flatten_panel(page.get_node("PageMargin/Page/PathPanel"))
 	_flatten_panel(page.get_node("PageMargin/Page/CardsPanel"))
 	var path := page.get_node("%PathBox") as HFlowContainer
-	var steps := [tr("TXT_GUIDE_BASICS"), tr("TXT_GUIDE_PATH_VERSUS"), tr("TXT_GUIDE_PATH_ATTACK"), tr("TXT_GUIDE_PATH_TECHNIQUE"), "Wall Kick", "Combo", "T-Spin Double"]
+	var steps := [tr("TXT_GUIDE_BASICS"), tr("TXT_GUIDE_PATH_VERSUS"), tr("TXT_GUIDE_PATH_ATTACK"), tr("TXT_GUIDE_PATH_TECHNIQUE"), tr("TXT_GUIDE_CH1_TITLE"), tr("TXT_GUIDE_CH2_TITLE"), tr("TXT_GUIDE_CH3_TITLE")]
 	for i in steps.size():
 		if i > 0:
 			var arrow := _label("›", 18, _c("faint"))

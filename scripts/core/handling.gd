@@ -64,13 +64,13 @@ static func save() -> void:
 	var cfg := ConfigFile.new()
 	var storage_load_error := cfg.load(settings_path())
 	if storage_load_error != OK and storage_load_error != ERR_FILE_NOT_FOUND:
-		StorageBudget.report_error("Settings could not be read; the existing file was retained: " + error_string(storage_load_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_READ", [error_string(storage_load_error)])
 		return
 	for key in DEFAULTS:
 		cfg.set_value(SECTION, key, get_value(key))
 	var storage_save_error := cfg.save(settings_path())
 	if storage_save_error != OK:
-		StorageBudget.report_error("Settings could not be saved: " + error_string(storage_save_error))
+		StorageBudget.report_error("TXT_ERR_SETTINGS_SAVE", [error_string(storage_save_error)])
 
 
 static func das_seconds() -> float:

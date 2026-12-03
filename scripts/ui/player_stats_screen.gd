@@ -124,7 +124,10 @@ func _load_and_display_data() -> void:
 		else:
 			radar_chart.call("set_trend_data", trend_deltas, trend.get("tooltips", {}))
 
-	lbl_player_name.text = str(stats.get("player_name", "-"))
+	var pname := str(stats.get("player_name", "")).strip_edges()
+	if pname.is_empty() and is_instance_valid(GameState):
+		pname = str(GameState.player_name).strip_edges()
+	lbl_player_name.text = pname if not pname.is_empty() else tr("TXT_NA")
 	lbl_total_games.text = str(total_games)
 	lbl_total_time.text = _format_duration(float(stats.get("total_play_time_seconds", 0.0)))
 	lbl_total_lines.text = _format_number(int(stats.get("total_lines_cleared", 0)))
@@ -369,7 +372,7 @@ func _load_session_data(session_id: String) -> Dictionary:
 		return {}
 	var parsed = JSON.parse_string((loaded.data as PackedByteArray).get_string_from_utf8())
 	if not ReplaySchema.valid_session(parsed):
-		StorageBudget.report_error("Session contains invalid fields; the original file was retained: " + path)
+		StorageBudget.report_error("TXT_ERR_SESSION_INVALID")
 		return {}
 	return parsed
 
@@ -439,6 +442,7 @@ func _apply_radar_palette() -> void:
 
 func _update_texts() -> void:
 	btn_back.text = tr("TXT_BACK")
+	btn_back.tooltip_text = tr("TXT_BACK")
 	lbl_title.text = tr("TXT_PLAYER_STATS")
 	lbl_no_data.text = tr("TXT_NO_DATA")
 	stats_title.text = "•  " + tr("TXT_PLAYER_STATS")

@@ -172,7 +172,7 @@ theme_override_constants/separation = 8
 [node name="MistakesTitle" type="Label" parent="ArticleScroll/ArticleMargin/Article/MistakesSection/MistakesMargin/MistakesBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
-text = "Tips"
+text = "操作要点"
 
 [node name="Actions" type="HBoxContainer" parent="ArticleScroll/ArticleMargin/Article"]
 layout_mode = 2
@@ -189,7 +189,7 @@ text = "进入固定场景模拟"
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(120, 42)
-text = "Previous"
+text = "上一章"
 
 [node name="NextButton" type="Button" parent="ArticleScroll/ArticleMargin/Article/Actions"]
 unique_name_in_owner = true

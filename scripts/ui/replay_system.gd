@@ -179,9 +179,12 @@ func _notification(what: int) -> void:
 		_update_session_info()
 		_update_analysis_overlay_text()
 		if _current_step >= 0:
-			_update_step_label()
 			_update_data_panel(_current_step)
 			_refresh_assistant()
+			if _showing_ai_plan:
+				_render_ai_plan_progressive(_current_step)
+			else:
+				_render_step(_current_step)
 		for index in timeline_list.get_child_count():
 			var row: PanelContainer = timeline_list.get_child(index)
 			(row.get_node("Content/Fields/Score") as Label).text = _timeline_ai_text(index)
@@ -238,13 +241,19 @@ func _process(_delta: float) -> void:
 	_update_analysis_progress_overlay()
 	if Time.get_ticks_msec() - _analysis_started_msec >= MAX_ANALYSIS_MSEC:
 		_cancel_ai_analysis()
-		_show_ai_analysis_failed("Analysis exceeded the 120-second time limit. The original replay was retained.")
+		_show_ai_analysis_failed("TXT_ERR_ANALYZER_TIMEOUT")
 	elif _analysis_pid > 0 and not OS.is_process_running(_analysis_pid):
 		_finish_ai_analysis_process()
 
 
 func _update_texts() -> void:
 	btn_back.text = "◀ " + tr("TXT_BACK")
+	btn_back.tooltip_text = tr("TXT_BACK")
+	btn_first.tooltip_text = tr("TXT_REPLAY_FIRST_STEP")
+	btn_prev.tooltip_text = tr("TXT_REPLAY_PREV_STEP")
+	btn_next.tooltip_text = tr("TXT_REPLAY_NEXT_STEP")
+	btn_last.tooltip_text = tr("TXT_REPLAY_LAST_STEP")
+	_update_step_label()
 	if _session_data.is_empty():
 		session_info_label.text = tr("TXT_SELECT_SESSION")
 	
@@ -666,15 +675,15 @@ func _show_session_list() -> void:
 	for fname in files:
 		var entry: MarginContainer = SessionEntryScene.instantiate()
 		var btn: Button = entry.get_node("SessionButton")
-		# 从文件名提取时间戳：session_2026-04-23T20-50-26.json -> 2026-04-23 20:50:26
+		# 从文件名提取时间戳：session_2026-04-23T20-50-26_xxxx.json -> 2026-04-23 20:50:26
 		var raw: String = fname.replace("session_", "").replace(".json", "")
-		# raw = "2026-04-23T20-50-26"  →  用 T 分割日期和时间
-		var parts: PackedStringArray = raw.split("T")
-		var display_name: String = raw
+		var ts_part: String = raw.split("_")[0]
+		var parts: PackedStringArray = ts_part.split("T")
+		var display_name: String = ts_part
 		if parts.size() == 2:
 			display_name = parts[0] + " " + parts[1].replace("-", ":")
 		btn.text = display_name
-		btn.tooltip_text = display_name
+		btn.tooltip_text = raw
 		btn.resized.connect(_fit_session_row.bind(entry, btn))
 		# 键盘翻页时把整行留白一起滚入视野，焦点环和回弹始终有空间。
 		btn.focus_entered.connect(session_scroll.ensure_control_visible.bind(entry), CONNECT_DEFERRED)
@@ -720,7 +729,7 @@ func _load_session(file_name: String) -> void:
 		return
 	var parsed = JSON.parse_string((loaded.data as PackedByteArray).get_string_from_utf8())
 	if not ReplaySchema.valid_session(parsed):
-		StorageBudget.report_error("Replay has an invalid session schema; its original file was retained.")
+		StorageBudget.report_error("TXT_ERR_SESSION_INVALID")
 		return
 	var snapshots: Array = parsed.snapshots
 	_cancel_ai_analysis()
@@ -803,14 +812,14 @@ func _run_ai_analysis(session_file_name: String) -> void:
 		return
 	var analyzer_path := _find_replay_ai_analyzer()
 	if analyzer_path.is_empty():
-		_show_ai_analysis_failed(StorageBudget.last_error())
+		_show_ai_analysis_failed()
 		return
 	var session_path := ProjectSettings.globalize_path(PlayerDataStore.get_sessions_dir().path_join(session_file_name))
 	_analysis_output_path = session_path.replace(".json", "_analyzed.json")
 	_analysis_staging_path = _analysis_output_path + ".pending." + Crypto.new().generate_random_bytes(16).hex_encode()
 	var reservation := StorageBudget.reserve_output(_analysis_staging_path, MAX_ANALYSIS_BYTES)
 	if reservation.error != OK:
-		_show_ai_analysis_failed(StorageBudget.last_error())
+		_show_ai_analysis_failed()
 		return
 	_analysis_reservation = reservation.token
 	_analysis_session_file_name = session_file_name
@@ -822,7 +831,7 @@ func _run_ai_analysis(session_file_name: String) -> void:
 	if _analysis_pid <= 0:
 		StorageBudget.release_reservation(_analysis_reservation)
 		_analysis_reservation = ""
-		_show_ai_analysis_failed("Failed to start the bounded replay analyzer.")
+		_show_ai_analysis_failed("TXT_ERR_ANALYZER_START_FAILED")
 		return
 	_analysis_active = true
 	_show_analysis_overlay()
@@ -862,9 +871,9 @@ func _finish_ai_analysis_process() -> void:
 			_analysis_reservation = ""
 			_refresh_replay_after_ai_analysis()
 		else:
-			_show_ai_analysis_failed(StorageBudget.last_error())
+			_show_ai_analysis_failed()
 	else:
-		_show_ai_analysis_failed("Analyzer stopped without a valid bounded result; the original replay was retained.")
+		_show_ai_analysis_failed("TXT_ERR_ANALYZER_NO_RESULT")
 	_cleanup_analysis_output()
 
 func _cancel_ai_analysis() -> void:
@@ -874,7 +883,7 @@ func _cancel_ai_analysis() -> void:
 		while OS.is_process_running(_analysis_pid) and Time.get_ticks_msec() < deadline:
 			OS.delay_msec(10)
 		if OS.is_process_running(_analysis_pid):
-			StorageBudget.report_error("Analysis cancellation has not completed; its output reservation was retained.")
+			StorageBudget.report_error("TXT_ERR_ANALYZER_CANCEL_PENDING")
 			return
 	_analysis_pid = -1
 	_analysis_active = false
@@ -911,8 +920,9 @@ func _refresh_replay_after_ai_analysis() -> void:
 	call_deferred("_focus_current_timeline_row")
 
 
-func _show_ai_analysis_failed(message: String) -> void:
-	StorageBudget.report_error("Replay AI analysis failed: " + message)
+func _show_ai_analysis_failed(error_key: String = "") -> void:
+	if not error_key.is_empty():
+		StorageBudget.report_error(error_key)
 	ai_score_label.text = tr("TXT_AI_ANALYSIS_FAILED")
 	ai_score_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.25))
 
@@ -1005,7 +1015,7 @@ func _update_analysis_progress_overlay() -> void:
 	_analysis_progress_bar.value = 0
 	_analysis_progress_bar.show_percentage = false
 	if _analysis_detail_label != null:
-		_analysis_detail_label.text = "%s  |  %s / 120s  |  Esc: cancel" % [tr("TXT_AI_ANALYSIS_WAIT"), _format_analysis_elapsed(Time.get_ticks_msec() - _analysis_started_msec)]
+		_analysis_detail_label.text = "%s  |  %s / 120s  |  %s" % [tr("TXT_AI_ANALYSIS_WAIT"), _format_analysis_elapsed(Time.get_ticks_msec() - _analysis_started_msec), tr("TXT_ESC_CANCEL")]
 
 
 func _format_analysis_elapsed(elapsed_msec: int) -> String:
@@ -1140,7 +1150,7 @@ func _update_data_panel(index: int) -> void:
 		var detail: Dictionary = _get_ai_detail(index)
 		var loss: int = _timeline_score_loss(index)
 		# 左下主大数字改为：-loss 或 AI BEST（不再显示复杂度总分）
-		var primary_text: String = tr("TXT_NA") if loss < 0 else ("-%d" % loss if loss > 0 else "AI BEST")
+		var primary_text: String = tr("TXT_NA") if loss < 0 else ("-%d" % loss if loss > 0 else tr("TXT_REPLAY_AI_BEST"))
 		ai_score_label.text = primary_text
 		ai_score_label.add_theme_color_override("font_color", _ai_detail_color(detail, score_val))
 	else:
@@ -1150,10 +1160,10 @@ func _update_data_panel(index: int) -> void:
 
 func _lines_name(count: int) -> String:
 	match count:
-		1: return "Single"
-		2: return "Double"
-		3: return "Triple"
-		_: return "Tetris" if count >= 4 else ""
+		1: return tr("TXT_REPLAY_CLEAR_SINGLE")
+		2: return tr("TXT_REPLAY_CLEAR_DOUBLE")
+		3: return tr("TXT_REPLAY_CLEAR_TRIPLE")
+		_: return tr("TXT_REPLAY_CLEAR_TETRIS") if count >= 4 else ""
 
 func _ai_score_color(score_val: float) -> Color:
 	if score_val > 100.0:
@@ -1326,7 +1336,7 @@ func _timeline_ai_text(index: int) -> String:
 	if loss < 0:
 		return tr("TXT_NA")
 	if loss == 0:
-		return "BEST"
+		return tr("TXT_REPLAY_BEST")
 	return "-%d" % mini(loss, 99999)
 
 
@@ -1585,6 +1595,7 @@ func _draw_ai_plan_button(snap: Dictionary, step_index: int) -> void:
 	var btn_y: float = min_y * CELL_SIZE - btn_size * 0.5
 	var btn := Button.new()
 	btn.text = "?"
+	btn.tooltip_text = tr("TXT_AYAO_HIDE_PLAN") if _showing_ai_plan else tr("TXT_AYAO_VIEW_PLAN")
 	btn.position = Vector2(btn_x, btn_y)
 	btn.size = Vector2(btn_size, btn_size)
 	btn.add_theme_font_size_override("font_size", 18)
@@ -1810,6 +1821,7 @@ func _draw_next_step_button(step_index: int, ghost_max_x: int = -1, ghost_min_y:
 		btn_y = 4.0
 	var btn := Button.new()
 	btn.text = "▶"
+	btn.tooltip_text = tr("TXT_REPLAY_PLAN_NEXT")
 	btn.position = Vector2(btn_x, btn_y)
 	btn.size = Vector2(btn_w, btn_h)
 	btn.add_theme_font_size_override("font_size", 16)
@@ -1850,6 +1862,7 @@ func _draw_retreat_button(step_index: int, ghost_min_x: int = BOARD_COLS, ghost_
 		btn_y = 4.0
 	var btn := Button.new()
 	btn.text = "◀"
+	btn.tooltip_text = tr("TXT_REPLAY_PLAN_PREV")
 	btn.position = Vector2(btn_x, btn_y)
 	btn.size = Vector2(btn_w, btn_h)
 	btn.add_theme_font_size_override("font_size", 16)

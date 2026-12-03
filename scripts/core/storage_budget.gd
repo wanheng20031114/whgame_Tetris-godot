@@ -7,7 +7,8 @@ const SESSION_BYTES: int = 1_000_000_000
 const TOTAL_BYTES: int = 20_000_000_000
 const RESERVATION_LIMIT: int = 2048
 static var _mutex := Mutex.new()
-static var _error_message: String = ""
+static var _error_key: String = ""
+static var _error_args: Array = []
 
 static func data_root() -> String:
 	_mutex.lock()
@@ -17,18 +18,30 @@ static func data_root() -> String:
 
 static func last_error() -> String:
 	_mutex.lock()
-	var result := _error_message
+	var key := _error_key
+	var args := _error_args.duplicate()
 	_mutex.unlock()
-	return result
+	if key.is_empty():
+		return ""
+	var translated := TranslationServer.translate(key)
+	return translated if args.is_empty() else (translated % args)
+
+static func last_error_key() -> String:
+	_mutex.lock()
+	var key := _error_key
+	_mutex.unlock()
+	return key
 
 static func clear_error() -> void:
 	_mutex.lock()
-	_error_message = ""
+	_error_key = ""
+	_error_args.clear()
 	_mutex.unlock()
 
-static func report_error(message: String) -> void:
+static func report_error(message: String, args: Array = []) -> void:
 	_mutex.lock()
-	_error_message = message
+	_error_key = message
+	_error_args = args.duplicate()
 	_mutex.unlock()
 
 static func read_bounded(path: String, max_bytes: int) -> Dictionary:
@@ -95,13 +108,13 @@ static func update_json_atomic(path: String, per_file_limit: int, updater: Calla
 			if err == OK:
 				var parsed = _json_value((loaded.data as PackedByteArray).get_string_from_utf8())
 				if not (parsed is Dictionary):
-					err = _fail(ERR_PARSE_ERROR, "Statistics are damaged; the existing file was retained: " + path)
+					err = _fail(ERR_PARSE_ERROR, "TXT_ERR_STATS_DAMAGED")
 				else:
 					value = parsed
 		if err == OK:
 			var updated = updater.call(value)
 			if not (updated is Dictionary):
-				err = _fail(ERR_INVALID_DATA, "Statistics contain malformed fields; the existing file and backups were retained.")
+				err = _fail(ERR_INVALID_DATA, "TXT_ERR_STATS_INVALID")
 			else:
 				err = _write_atomic(path, JSON.stringify(updated, "\t").to_utf8_buffer(), per_file_limit, true)
 		_release()
@@ -219,8 +232,14 @@ static func _path_has_link(path: String) -> bool:
 		current = parent_path
 	return false
 
-static func _fail(code: Error, message: String) -> Error:
-	_error_message = message
+static func _fail(code: Error, message: String, args: Array = []) -> Error:
+	if message.begins_with("TXT_"):
+		_error_key = message
+		_error_args = args.duplicate()
+	else:
+		push_warning("[StorageBudget] " + (message if args.is_empty() else (message % args)))
+		_error_key = "TXT_ERR_STORAGE_IO"
+		_error_args.clear()
 	return code
 
 static func _json_value(text: String) -> Variant:
@@ -266,11 +285,11 @@ static func _acquire() -> Error:
 	if err != OK:
 		# Never reclaim from a PID observation: two reclaimers could remove a
 		# new owner's lock. An interrupted write lock requires explicit recovery.
-		return _fail(ERR_BUSY, "Storage is busy in another game process, or an interrupted write lock requires explicit recovery. Pending saves were retained.")
+		return _fail(ERR_BUSY, "TXT_ERR_STORAGE_BUSY")
 	var owner_bytes := JSON.stringify({"pid": OS.get_process_id()}).to_utf8_buffer()
 	if _usage() + owner_bytes.size() > TOTAL_BYTES:
 		DirAccess.remove_absolute(lock_dir)
-		return _fail(ERR_OUT_OF_MEMORY, "The 20,000,000,000-byte userdata directory budget is full; existing data was retained.")
+		return _fail(ERR_OUT_OF_MEMORY, "TXT_ERR_STORAGE_BUDGET_FULL")
 	err = _store_new(lock_dir.path_join("owner.json"), owner_bytes)
 	if err != OK:
 		_release()
@@ -321,10 +340,10 @@ static func _check_capacity(path: String, additional_bytes: int, new_reservation
 	if new_reservation and usage.reserved.has(_path_key(path)):
 		return _fail(ERR_ALREADY_EXISTS, "Analysis output already has an active reservation: " + path)
 	if additional_bytes < 0 or additional_bytes > TOTAL_BYTES or int(usage.total) > TOTAL_BYTES - additional_bytes:
-		return _fail(ERR_OUT_OF_MEMORY, "The 20,000,000,000-byte userdata directory budget is full; existing data was retained.")
+		return _fail(ERR_OUT_OF_MEMORY, "TXT_ERR_STORAGE_BUDGET_FULL")
 	var session := _session_key(path)
 	if not session.is_empty() and (additional_bytes > SESSION_BYTES or int(usage.sessions.get(session, 0)) > SESSION_BYTES - additional_bytes):
-		return _fail(ERR_OUT_OF_MEMORY, "The 1,000,000,000-byte session budget is full for " + session + "; existing data was retained.")
+		return _fail(ERR_OUT_OF_MEMORY, "TXT_ERR_SESSION_BUDGET_FULL", [session])
 	return OK
 
 static func _usage_breakdown() -> Dictionary:

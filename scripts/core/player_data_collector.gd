@@ -256,7 +256,7 @@ func record_piece_drop(
 		_discarded_snapshots += 1
 		if not _recording_limit_reported:
 			_recording_limit_reported = true
-			StorageBudget.report_error("Replay recording reached 10,000 pieces. Existing snapshots are retained; gameplay and totals continue.")
+			StorageBudget.report_error("TXT_ERR_REPLAY_PIECE_LIMIT")
 	else:
 		_snapshots.append(snapshot)
 	_piece_index += 1

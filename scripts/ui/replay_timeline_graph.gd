@@ -128,6 +128,8 @@ func _notification(what: int) -> void:
 		_hover_step = -1
 		tooltip_text = ""
 		queue_redraw()
+	elif what == NOTIFICATION_TRANSLATION_CHANGED and _hover_step >= 0:
+		tooltip_text = _build_tooltip(_hover_step)
 
 
 func _select_at_position(pos: Vector2) -> void:
@@ -238,8 +240,10 @@ func _build_tooltip(index: int) -> String:
 	var piece := _piece_names[index] if index < _piece_names.size() else "?"
 	var loss := _loss_at(index)
 	var elapsed := _elapsed_values[index] if index < _elapsed_values.size() else 0
-	var ai_text := tr("TXT_NA") if loss < 0 else ("BEST" if loss == 0 else "-%d" % loss)
-	return "#%04d  %s  %s  |  C %.0f  |  %dms" % [index + 1, piece, ai_text, _complexity_values[index], elapsed]
+	var ai_text := tr("TXT_NA") if loss < 0 else (tr("TXT_REPLAY_BEST") if loss == 0 else "-%d" % loss)
+	return "#%04d  %s  %s  |  %s %.0f  |  %dms" % [
+		index + 1, piece, ai_text, tr("TXT_REPLAY_COMPLEXITY_SHORT"), _complexity_values[index], elapsed
+	]
 
 
 func _mark_input_handled() -> void:
