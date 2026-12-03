@@ -2,9 +2,9 @@
 
 [日本語](#日本語) | [简体中文](#简体中文) | [English](#english)
 
-[TETRIS v1.4.4 · Windows x64 (ZIP)](https://github.com/wanheng20031114/whgame_Tetris-godot/releases/download/v1.4.4/TETRIS-v1.4.4-Windows-x64.zip)
+[TETRIS v1.5.0 · Windows x64 (ZIP)](https://github.com/wanheng20031114/whgame_Tetris-godot/releases/download/v1.5.0/TETRIS-v1.5.0-Windows-x64.zip)
 
-SHA-256 `fb2f96af4d537997553f7d457f8ffc6833645f55f37fbacb6a82ca98bb6a2178`
+SHA-256 `46f11a6a18eb63ab571d9a6321f31c34bc6b1dc1debaa25067aa7c78a44e6ec9`
 
 ---
 
@@ -14,7 +14,7 @@ SHA-256 `fb2f96af4d537997553f7d457f8ffc6833645f55f37fbacb6a82ca98bb6a2178`
 
 TETRIS は Godot 4 で制作された現代的な Tetris クローンです。SRS 回転、Hold、7-Bag、Lock Delay、B2B、Combo、Garbage Queue、T-Spin 判定、ローカル統計、リプレイ閲覧、AI リプレイ分析を含みます。
 
-現在の AI 分析はプレイ中の支援ではなく、対局後のリプレイ分析用です。プレイヤーは各配置の良し悪し、ミスになった判断、AI が推奨する配置をリプレイ画面で確認できます。
+マラソンでは、アシストなし、ヒント、おすすめの置き場所、おまかせ操作の4段階から選べます。対局後はリプレイで各手を振り返り、実際に置いた場所と AI の推奨位置を比較できます。
 
 ### 実行方法
 
@@ -109,7 +109,7 @@ userdata/               ローカル実行時の保存データ
 
 TETRIS 是一个使用 Godot 4 开发的现代俄罗斯方块项目。项目包含 SRS 旋转、Hold、7-Bag、锁定延迟、B2B、Combo、垃圾行队列、T-Spin 判定、本地统计、对局回放和 AI 复盘分析。
 
-当前 AI 的目标不是在玩家游玩中实时辅助，而是在对局结束后，通过 replay 分析帮助玩家快速判断每一步操作的好坏，发现导致失误的放置或判断，并看到 AI 推荐的更优落点。
+马拉松模式提供四档辅助，可选择无介入、要点提示、建议落位或自动接管。对局结束后，可以在回放中逐手比较自己的落点与 AI 推荐的位置，找出可以改进的操作。
 
 ### 运行方法
 
@@ -204,7 +204,7 @@ userdata/               本地运行时保存数据
 
 TETRIS is a modern Tetris project built with Godot 4. It includes SRS rotation, Hold, 7-Bag, lock delay, B2B, combo, garbage queue, T-Spin detection, local player statistics, replay viewing, and AI replay analysis.
 
-The current AI goal is post-game analysis, not live in-game assistance. After a match, players can review each placement, spot mistakes, and compare their move with AI-recommended placements.
+In Marathon, players can choose manual play, coaching tips, a placement guide, or automatic placement. After a match, they can review each move and compare their placement with the AI’s recommendation.
 
 ### How to Run
 
