@@ -100,15 +100,6 @@ func _activate_piece(piece_type: PieceData.Type, after_clear: bool = false) -> b
 		assist.begin_piece()
 	return spawned
 
-func _handle_piece_input(event: InputEvent) -> void:
-	if assist.controlling:
-		for action in PIECE_ACTIONS:
-			if event.is_action(action):
-				get_viewport().set_input_as_handled()
-				break
-		return
-	super._handle_piece_input(event)
-
 func _update_ghost(enabled: bool) -> void:
 	if assist.controlling:
 		ghost_piece.hide()

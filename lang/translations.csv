@@ -18,7 +18,7 @@ TXT_ASSIST_TAKEOVER,自动接管,Auto placement,おまかせ操作
 TXT_ASSIST_MANUAL_DESC,由你决定每一块怎么放。,Choose every placement yourself.,すべてのミノを自分で操作します。
 TXT_ASSIST_TIPS_DESC,根据场上地形给出一条操作要点。,Get a short tip for the current board.,盤面に合わせたヒントを表示します。
 TXT_ASSIST_PLACEMENT_DESC,方块出场三秒后，用薄荷色轮廓标出建议落位。,A mint outline shows a suggested landing after three seconds.,ミノが出て3秒たつと、おすすめの位置にミント色の輪郭が現れます。
-TXT_ASSIST_TAKEOVER_DESC,方块出场三秒后，辅助会接管这一块并将它放好。,After three seconds the assist takes over and places this piece.,ミノが出て3秒たつと、アシストが操作を引き継いで固定します。
+TXT_ASSIST_TAKEOVER_DESC,出块后 3 秒无操作就会接管。每次操作至少留出 1.5 秒。连续托管 3 块后，每秒放一块。,Assist takes over after 3s idle. Each input gives you at least 1.5s. After 3 auto placements in a row it places one piece per second.,ミノが出て3秒間操作しないとアシストが引き継ぎます。操作後は最低1.5秒待ちます。3個続けて任せると、1秒に1個置きます。
 TXT_ASSIST_GUIDE_ACTIVE,薄荷色轮廓标出了建议落位。,Aim for the mint outline.,ミント色の輪郭を目安に置いてみよう。
 TXT_ASSIST_TAKING_OVER,正在引导这块方块入位。,Guiding this piece into place.,このミノを置いています。
 TXT_ASSIST_SEARCHING,正在寻找可行的落位…,Finding a reachable placement…,置ける位置を探しています…

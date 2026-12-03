@@ -15,6 +15,7 @@ signal rows_cleared(rows_data: Array) # 传递被消行的详细数据，用于�
 signal game_over_triggered()
 signal board_updated()
 signal piece_moved(dx: int, dy: int)
+signal piece_action_pressed()
 signal hard_dropped(cells: int) # 发出时 cur_* 仍是落地前的方块，供落地特效读取
 
 # ==============================================================================
@@ -207,6 +208,7 @@ func _handle_piece_input(event: InputEvent) -> void:
 		if not event.is_action_pressed(action):
 			continue
 		get_viewport().set_input_as_handled()
+		piece_action_pressed.emit()
 		if _data_collector and _data_collector.is_active():
 			_data_collector.key_presses_this_piece += 1
 		match action:
